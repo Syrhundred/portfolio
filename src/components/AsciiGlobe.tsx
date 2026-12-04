@@ -9,12 +9,15 @@ import { useTheme } from "@/lib/useTheme";
  * The header globe: `frame()` from src/lib/globe.ts, turning slowly.
  *
  * The first frame (Kazakhstan facing the viewer) renders on the server, so the
- * page does not jump on hydration. It holds still with reduced motion and
- * pauses while off screen.
+ * page does not jump on hydration. It can be dragged sideways to spin it; let
+ * go mid-drag and it keeps the fling, then eases back into the slow turn. It
+ * pauses while off screen; with reduced motion it only moves while dragged.
  */
 
-const TICK_MS = 80;
-const STEP = (0.6 * Math.PI) / 180; // a full turn every ~48 s
+const TICK_MS = 80; // the idle turn steps at this rate, like a terminal redraw
+const AUTO = -(0.6 * Math.PI) / 180 / TICK_MS; // rad/ms: a full turn every ~48 s
+const FRICTION = 0.996; // per ms: a fling fades to the idle turn in ~1 s
+const MAX_FLING = 0.02; // rad/ms
 
 const layer =
   "col-start-1 row-start-1 m-0 font-[inherit] text-[1.16cqw] leading-[1.276cqw] whitespace-pre";
@@ -25,20 +28,84 @@ export function AsciiGlobe() {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !box.current) {
-      return;
-    }
-    let spinId: ReturnType<typeof setInterval> | undefined;
+    const el = box.current;
+    if (!el) return;
+    const idle = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : AUTO;
+
+    let angle = HOME_LON;
+    let velocity = idle;
+    let dragging = false;
+    let lastX = 0;
+    let lastT = 0;
+    let prev = 0;
+    let drawn = 0;
+    let raf = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - prev, 64);
+      prev = now;
+      if (!dragging) {
+        velocity = idle + (velocity - idle) * FRICTION ** dt;
+        angle += velocity * dt;
+      }
+      // Drags and flings redraw every frame; the idle turn keeps its step.
+      const free = !dragging && Math.abs(velocity - idle) < 1e-5;
+      if (!free || now - drawn >= TICK_MS) {
+        drawn = now;
+        setCenter(angle);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
     const io = new IntersectionObserver(([entry]) => {
-      clearInterval(spinId);
+      cancelAnimationFrame(raf);
       if (entry.isIntersecting) {
-        spinId = setInterval(() => setCenter((c) => c - STEP), TICK_MS);
+        prev = performance.now();
+        raf = requestAnimationFrame(tick);
       }
     });
-    io.observe(box.current);
+    io.observe(el);
+
+    const down = (e: PointerEvent) => {
+      dragging = true;
+      velocity = 0;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+      el.setPointerCapture(e.pointerId);
+    };
+    const move = (e: PointerEvent) => {
+      if (!dragging) return;
+      // Dragging across the whole box turns the globe half way round; the
+      // surface follows the pointer.
+      const d = (-(e.clientX - lastX) * Math.PI) / el.clientWidth;
+      const dt = Math.max(e.timeStamp - lastT, 1);
+      angle += d;
+      velocity = 0.7 * (d / dt) + 0.3 * velocity;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+    };
+    const up = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      // A pause before letting go means no fling.
+      const held = e.timeStamp - lastT > 80;
+      velocity =
+        idle === 0 || held
+          ? idle
+          : Math.max(-MAX_FLING, Math.min(MAX_FLING, velocity));
+    };
+
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
     return () => {
       io.disconnect();
-      clearInterval(spinId);
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
     };
   }, []);
 
@@ -48,8 +115,8 @@ export function AsciiGlobe() {
     <div
       ref={box}
       role="img"
-      aria-label={`ASCII globe turning slowly, ${HOME.name} marked`}
-      className="@container relative flex aspect-[3/2] w-full max-w-[480px] items-center justify-center overflow-hidden select-none"
+      aria-label={`ASCII globe turning slowly, ${HOME.name} marked; drag to spin`}
+      className="@container relative flex aspect-[3/2] w-full max-w-[480px] items-center justify-center cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing"
     >
       <div aria-hidden className="grid">
         <pre className={`${layer} text-tab-off`}>{sea}</pre>
