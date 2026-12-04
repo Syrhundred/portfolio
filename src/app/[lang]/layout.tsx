@@ -4,6 +4,7 @@ import { lang } from "next/root-params";
 import { site } from "@/data/site";
 import { locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
+import { themeScript } from "@/lib/theme";
 import "../globals.css";
 
 const plexMono = IBM_Plex_Mono({
@@ -37,7 +38,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={await lang()}
       className={`${plexMono.variable} ${unbounded.variable} h-full antialiased`}
+      // the theme script sets data-theme before React hydrates
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-primary min-h-full text-[13px] leading-[1.3] tracking-[0.6px] text-ink">
         {children}
       </body>

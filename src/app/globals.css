@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --ink: #111111;
   --muted: #9a9a9a;
   --tab-off: #bdbdbd;
@@ -13,6 +14,11 @@
   --soft: #6b6b6b;
   /* Highlighter stroke behind *key phrases* (src/components/Rich.tsx). */
   --marker: #e6f86b;
+  /* Text on the marker stays dark in both themes. */
+  --marker-ink: #111111;
+  /* Height of the marker band: the lower part of the line in light mode, the
+     whole line in dark mode, where dark text above the band would vanish. */
+  --marker-h: 62%;
   /* Home pin on the ASCII globe. */
   --pin: #e5484d;
 
@@ -33,6 +39,38 @@
   --ecosystem-bg: #ecedfc;
 }
 
+/* Dark theme: follows the system unless the visitor picked one (ThemeToggle
+   sets data-theme on <html>; a script in the layout applies it before paint). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #ececec;
+    --muted: #8c8c8c;
+    --tab-off: #5e5e5e;
+    --line: #3a3a3a;
+    --rule: #262626;
+    --thumb: #1a1a1a;
+    --thumb-line: #2c2c2c;
+    --paper: #0f0f0f;
+    --soft: #a6a6a6;
+    --marker-h: 100%;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ink: #ececec;
+  --muted: #8c8c8c;
+  --tab-off: #5e5e5e;
+  --line: #3a3a3a;
+  --rule: #262626;
+  --thumb: #1a1a1a;
+  --thumb-line: #2c2c2c;
+  --paper: #0f0f0f;
+  --soft: #a6a6a6;
+  --marker-h: 100%;
+  color-scheme: dark;
+}
+
 @theme inline {
   --color-ink: var(--ink);
   --color-muted: var(--muted);
@@ -44,6 +82,7 @@
   --color-paper: var(--paper);
   --color-soft: var(--soft);
   --color-marker: var(--marker);
+  --color-marker-ink: var(--marker-ink);
   --color-pin: var(--pin);
   --color-globerce: var(--globerce);
   --color-freedom-bg: var(--freedom-bg);

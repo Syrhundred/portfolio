@@ -150,6 +150,7 @@ export const ru: Dictionary = {
     inquiries: "ПО ВСЕМ ВОПРОСАМ ПИШИТЕ НА {email}",
     cv: "CV.PDF",
     language: "Язык",
+    theme: { label: "Тема", light: "СВЕТЛАЯ", dark: "ТЁМНАЯ" },
   },
   meta: {
     home: {

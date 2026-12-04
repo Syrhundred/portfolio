@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { phoneHref, site } from "@/data/site";
 import { getI18n } from "@/i18n/dictionary";
@@ -31,6 +32,10 @@ export async function Footer() {
         </a>
       </p>
       <LocaleSwitcher label={dict.footer.language} />
+      <ThemeToggle
+        label={dict.footer.theme.label}
+        names={{ light: dict.footer.theme.light, dark: dict.footer.theme.dark }}
+      />
     </footer>
   );
 }

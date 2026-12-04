@@ -64,12 +64,16 @@ function normalize(x: number, y: number, z: number) {
 const rad = (deg: number) => (deg * Math.PI) / 180;
 export const HOME_LON = rad(HOME.lon);
 
-/** Two layers (land in ink, sea in grey) plus the pin, as fixed-size text. */
-export function frame(center: number) {
+/**
+ * Two layers (land in ink, sea in grey) plus the pin, as fixed-size text.
+ * `dark` flips the shading: on a dark page the dense characters read as light.
+ */
+export function frame(center: number, dark = false) {
   const blank = (" ".repeat(COLS) + "\n").repeat(ROWS).split("");
   const land = blank.slice();
   const sea = blank.slice();
-  for (const { i, lat, lon, light, rim } of cells) {
+  for (const { i, lat, lon, rim, ...cell } of cells) {
+    const light = dark ? 1 - cell.light : cell.light;
     const u = ((((lon + center) / (2 * Math.PI) + 0.5) % 1) + 1) % 1;
     const v = 0.5 - lat / Math.PI;
     const mx = Math.min(EARTH_MASK.width - 1, Math.floor(u * EARTH_MASK.width));

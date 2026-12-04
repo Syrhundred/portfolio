@@ -141,6 +141,7 @@ export const en: Dictionary = {
     inquiries: "FOR ALL INQUIRIES PLEASE EMAIL {email}",
     cv: "CV.PDF",
     language: "Language",
+    theme: { label: "Theme", light: "LIGHT", dark: "DARK" },
   },
   meta: {
     home: {

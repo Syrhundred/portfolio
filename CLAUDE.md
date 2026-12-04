@@ -63,9 +63,14 @@ Every page is `<PageShell>` (main + spacer + `<Footer>`) wrapping `<ProfileHeade
 key rather than reading the pathname.
 
 `ProjectsGrid` (filter state), `LocaleSwitcher` (`usePathname`), `Marker` (an IntersectionObserver
-that draws the highlighter on `*key phrases*` once in view) and `AsciiGlobe` (the spinning header
-globe; its first frame renders on the server) are the **only** `"use client"`
+that draws the highlighter on `*key phrases*` once in view), `AsciiGlobe` (the spinning header
+globe; its first frame renders on the server) and `ThemeToggle` are the **only** `"use client"`
 components. Keep everything else a Server Component.
+
+Dark mode follows `prefers-color-scheme` until the visitor picks LIGHT/DARK in the footer; the pick
+is stored in `localStorage` and set as `data-theme` on `<html>` by an inline script in the layout
+before paint (`src/lib/theme.ts`). Dark values override the same custom properties in
+`globals.css`, so components need no `dark:` classes. Client code reads the theme via `useTheme()`.
 
 ## Internationalization
 

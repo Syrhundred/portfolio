@@ -146,6 +146,7 @@ export const kk: Dictionary = {
     inquiries: "БАРЛЫҚ СҰРАҚТАР БОЙЫНША ЖАЗЫҢЫЗ: {email}",
     cv: "CV.PDF",
     language: "Тіл",
+    theme: { label: "Тақырып", light: "АШЫҚ", dark: "ҚАРАҢҒЫ" },
   },
   meta: {
     home: {

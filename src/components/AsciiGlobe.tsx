@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HOME } from "@/data/earth";
 import { frame, HOME_LON } from "@/lib/globe";
+import { useTheme } from "@/lib/useTheme";
 
 /*
  * The header globe: `frame()` from src/lib/globe.ts, turning slowly.
@@ -20,6 +21,7 @@ const layer =
 
 export function AsciiGlobe() {
   const [center, setCenter] = useState(HOME_LON);
+  const dark = useTheme() === "dark";
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export function AsciiGlobe() {
     };
   }, []);
 
-  const { land, sea, pin } = frame(center);
+  const { land, sea, pin } = frame(center, dark);
 
   return (
     <div

@@ -35,7 +35,7 @@ export function Marker({ children, index }: { children: ReactNode; index: number
     <mark
       ref={ref}
       data-shown={shown || undefined}
-      className={`bg-transparent bg-linear-to-r from-marker to-marker bg-size-[0%_62%] bg-left-bottom bg-no-repeat text-ink [box-decoration-break:clone] transition-[background-size] duration-[1100ms] ease-[cubic-bezier(0.3,0.7,0.2,1)] data-shown:bg-size-[100%_62%] motion-reduce:bg-size-[100%_62%] motion-reduce:transition-none ${delays[Math.min(index, delays.length - 1)]}`}
+      className={`bg-transparent bg-linear-to-r from-marker to-marker bg-size-[0%_var(--marker-h)] bg-left-bottom bg-no-repeat text-marker-ink [box-decoration-break:clone] transition-[background-size] duration-[1100ms] ease-[cubic-bezier(0.3,0.7,0.2,1)] data-shown:bg-size-[100%_var(--marker-h)] motion-reduce:bg-size-[100%_var(--marker-h)] motion-reduce:transition-none ${delays[Math.min(index, delays.length - 1)]}`}
     >
       {children}
     </mark>

@@ -61,6 +61,7 @@ export type Dictionary = {
     inquiries: string;
     cv: string;
     language: string;
+    theme: { label: string; light: string; dark: string };
   };
   meta: {
     home: { title: string; description: string };

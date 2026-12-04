@@ -23,7 +23,7 @@ export function CompanyMark({ slug }: { slug: CaseSlug }) {
       );
     case "mindwave":
       return (
-        <span className={`${tile} bg-mindwave-bg`}>
+        <span className={`${tile} border border-thumb-line bg-mindwave-bg`}>
           <Image
             src="/images/mindwave-mark.png"
             alt=""
