@@ -125,15 +125,17 @@ export const ru: Dictionary = {
         description:
           "ЗАКРЫТЫЙ КРУГ АКТИВНОСТИ: ШАГИ ИЗ APPLE HEALTH, СЕРИИ И ПОДДЕРЖКА ДЛЯ БЛИЗКИХ ЛЮДЕЙ. EXPO + SUPABASE.",
       },
-      "project-2": {
-        name: "НАЗВАНИЕ ПРОЕКТА",
+      edukey: {
+        name: "EDUKEY",
         type: "САЙТ",
-        description: "ЛЕНДИНГ ИЛИ САЙТ ДЛЯ КЛИЕНТА.",
+        description:
+          "САЙТ ОНЛАЙН-КУРСА ПОДГОТОВКИ К ЕНТ ПО 5 ПРЕДМЕТАМ: КАЛЬКУЛЯТОР ШАНСОВ НА ГРАНТ, ПРОФОРИЕНТАЦИЯ, ПРОБНЫЙ ТЕСТ. НА КАЗАХСКОМ И РУССКОМ.",
       },
-      "project-3": {
-        name: "НАЗВАНИЕ ПРОЕКТА",
-        type: "ДЕСКТОП-ПРИЛОЖЕНИЕ",
-        description: "ПРИЛОЖЕНИЕ НА TAURI, ИНСТРУМЕНТ ИЛИ УТИЛИТА.",
+      ecosystem: {
+        name: "ECOSYSTEM",
+        type: "OPEN SOURCE",
+        description:
+          "СИНХРОНИЗАЦИЯ БУФЕРА ОБМЕНА И ФАЙЛОВ МЕЖДУ LINUX, WINDOWS, MACOS, ANDROID И IOS ПО ЛОКАЛЬНОЙ СЕТИ. ЯДРО НА RUST, TAURI, EXPO, ШИФРОВАНИЕ NOISE.",
       },
       "project-4": {
         name: "НАЗВАНИЕ ПРОЕКТА",

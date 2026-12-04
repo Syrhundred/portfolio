@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/types";
 export const en: Dictionary = {
   name: "SYRKHAN MADIYEV",
   role: "FRONTEND DEVELOPER 2026",
-  nav: { work: "WORK", projects: "PROJECTS", about: "ABOUT" },
+  nav: { work: "WORK EXPERIENCE", projects: "PROJECTS", about: "ABOUT" },
   actions: {
     view: "VIEW",
     back: "BACK",
@@ -116,15 +116,17 @@ export const en: Dictionary = {
         description:
           "A PRIVATE ACTIVITY CIRCLE: STEPS FROM APPLE HEALTH, STREAKS AND CHEERS FOR THE FEW PEOPLE YOU CARE ABOUT. EXPO + SUPABASE.",
       },
-      "project-2": {
-        name: "PROJECT NAME",
+      edukey: {
+        name: "EDUKEY",
         type: "WEBSITE",
-        description: "LANDING PAGE OR SITE BUILT FOR A CLIENT.",
+        description:
+          "SITE FOR AN ONLINE UNT PREP COURSE IN 5 SUBJECTS: GRANT CHANCE CALCULATOR, CAREER GUIDANCE, PRACTICE TEST. KAZAKH AND RUSSIAN.",
       },
-      "project-3": {
-        name: "PROJECT NAME",
-        type: "DESKTOP APP",
-        description: "TAURI APP, TOOL OR UTILITY.",
+      ecosystem: {
+        name: "ECOSYSTEM",
+        type: "OPEN SOURCE",
+        description:
+          "CLIPBOARD AND FILE SYNC ACROSS LINUX, WINDOWS, MACOS, ANDROID AND IOS OVER THE LAN. RUST CORE, TAURI, EXPO, NOISE-ENCRYPTED PAIRING.",
       },
       "project-4": {
         name: "PROJECT NAME",

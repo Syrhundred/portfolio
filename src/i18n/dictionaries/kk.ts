@@ -121,15 +121,17 @@ export const kk: Dictionary = {
         description:
           "ЖАБЫҚ БЕЛСЕНДІЛІК ШЕҢБЕРІ: APPLE HEALTH-ТАН ҚАДАМДАР, ТІЗБЕКТЕР ЖӘНЕ ЖАҚЫН АДАМДАРДЫҢ ҚОЛДАУЫ. EXPO + SUPABASE.",
       },
-      "project-2": {
-        name: "ЖОБА АТАУЫ",
+      edukey: {
+        name: "EDUKEY",
         type: "САЙТ",
-        description: "КЛИЕНТКЕ АРНАЛҒАН ЛЕНДИНГ НЕМЕСЕ САЙТ.",
+        description:
+          "ҰБТ-ҒА 5 ПӘННЕН ДАЙЫНДАЙТЫН ОНЛАЙН КУРС САЙТЫ: ГРАНТҚА ТҮСУ МҮМКІНДІГІН ЕСЕПТЕУ, ПРОФОРИЕНТАЦИЯ, СЫНАҚ ТЕСТ. ҚАЗАҚ ЖӘНЕ ОРЫС ТІЛДЕРІНДЕ.",
       },
-      "project-3": {
-        name: "ЖОБА АТАУЫ",
-        type: "ДЕСКТОП ҚОСЫМША",
-        description: "TAURI ҚОСЫМШАСЫ, ҚҰРАЛ НЕМЕСЕ УТИЛИТА.",
+      ecosystem: {
+        name: "ECOSYSTEM",
+        type: "OPEN SOURCE",
+        description:
+          "LINUX, WINDOWS, MACOS, ANDROID ЖӘНЕ IOS АРАСЫНДА ЖЕРГІЛІКТІ ЖЕЛІ АРҚЫЛЫ АЛМАСУ БУФЕРІ МЕН ФАЙЛДАРДЫ СИНХРОНДАУ. RUST ЯДРОСЫ, TAURI, EXPO, NOISE ШИФРЛАУЫ.",
       },
       "project-4": {
         name: "ЖОБА АТАУЫ",

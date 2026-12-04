@@ -96,10 +96,21 @@ function ProjectCard({
         )}
       </div>
       <div className="flex flex-col gap-[5px]">
-        <div className="flex justify-between gap-2">
-          <h2 className={project.href ? "group-hover:underline" : undefined}>
-            {text.name}
-          </h2>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            {project.logo && (
+              <Image
+                src={project.logo}
+                alt=""
+                width={20}
+                height={20}
+                className="size-5 rounded-[5px] border border-thumb-line"
+              />
+            )}
+            <h2 className={project.href ? "group-hover:underline" : undefined}>
+              {text.name}
+            </h2>
+          </div>
           <span aria-hidden>↗</span>
         </div>
         <p className="text-[11px] tracking-[0.5px] text-muted">
