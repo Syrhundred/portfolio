@@ -120,23 +120,11 @@ const layer =
 
 export function AsciiGlobe() {
   const [center, setCenter] = useState(HOME_LON);
-  const [time, setTime] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const clock = () =>
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Asia/Almaty",
-          hour: "2-digit",
-          minute: "2-digit",
-        }).format(new Date()),
-      );
-    clock();
-    const clockId = setInterval(clock, 15_000);
-
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !box.current) {
-      return () => clearInterval(clockId);
+      return;
     }
     let spinId: ReturnType<typeof setInterval> | undefined;
     const io = new IntersectionObserver(([entry]) => {
@@ -149,7 +137,6 @@ export function AsciiGlobe() {
     return () => {
       io.disconnect();
       clearInterval(spinId);
-      clearInterval(clockId);
     };
   }, []);
 
@@ -169,20 +156,6 @@ export function AsciiGlobe() {
           {pin}
         </pre>
       </div>
-      <p
-        aria-hidden
-        className="absolute bottom-[3cqw] left-[4cqw] text-[10px] tracking-[0.5px] text-muted"
-      >
-        <span className="text-pin">●</span> {HOME.name} {HOME.lat}°N {HOME.lon}°E
-      </p>
-      {time && (
-        <p
-          aria-hidden
-          className="absolute right-[4cqw] bottom-[3cqw] text-[10px] tracking-[0.5px] text-muted"
-        >
-          {time} UTC+5
-        </p>
-      )}
     </div>
   );
 }
