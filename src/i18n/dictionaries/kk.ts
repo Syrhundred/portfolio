@@ -150,6 +150,18 @@ export const kk: Dictionary = {
       },
     },
   },
+  palette: {
+    label: "Жылдам мәзір",
+    open: "ЖЫЛДАМ МӘЗІР",
+    placeholder: "ҚАЙДА ӨТУ…",
+    empty: "ЕШТЕҢЕ ТАБЫЛМАДЫ",
+    pages: "БЕТТЕР",
+    actions: "ӘРЕКЕТТЕР",
+    copyEmail: "ПОШТАНЫ КӨШІРУ",
+    light: "АШЫҚ ТАҚЫРЫП",
+    dark: "ҚАРАҢҒЫ ТАҚЫРЫП",
+    hint: "↑↓ ТАҢДАУ · ENTER АШУ · ESC ЖАБУ",
+  },
   footer: {
     inquiries: "БАРЛЫҚ СҰРАҚТАР БОЙЫНША ЖАЗЫҢЫЗ: {email}",
     cv: "CV.PDF",

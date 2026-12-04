@@ -67,6 +67,19 @@ export type Dictionary = {
     screenshot: string;
     items: Record<ProjectId, { name: string; type: string; description: string }>;
   };
+  /** The ⌘K command palette. `label` names the dialog for screen readers. */
+  palette: {
+    label: string;
+    open: string;
+    placeholder: string;
+    empty: string;
+    pages: string;
+    actions: string;
+    copyEmail: string;
+    light: string;
+    dark: string;
+    hint: string;
+  };
   footer: {
     /** "{email}" is substituted. */
     inquiries: string;

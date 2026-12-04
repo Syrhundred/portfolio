@@ -145,6 +145,18 @@ export const en: Dictionary = {
       },
     },
   },
+  palette: {
+    label: "Quick menu",
+    open: "QUICK MENU",
+    placeholder: "JUMP TO…",
+    empty: "NOTHING FOUND",
+    pages: "PAGES",
+    actions: "ACTIONS",
+    copyEmail: "COPY EMAIL",
+    light: "LIGHT THEME",
+    dark: "DARK THEME",
+    hint: "↑↓ MOVE · ENTER OPEN · ESC CLOSE",
+  },
   footer: {
     inquiries: "FOR ALL INQUIRIES PLEASE EMAIL {email}",
     cv: "CV.PDF",

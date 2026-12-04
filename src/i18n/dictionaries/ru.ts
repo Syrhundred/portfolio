@@ -154,6 +154,18 @@ export const ru: Dictionary = {
       },
     },
   },
+  palette: {
+    label: "Быстрое меню",
+    open: "БЫСТРОЕ МЕНЮ",
+    placeholder: "КУДА ПЕРЕЙТИ…",
+    empty: "НИЧЕГО НЕ НАЙДЕНО",
+    pages: "СТРАНИЦЫ",
+    actions: "ДЕЙСТВИЯ",
+    copyEmail: "СКОПИРОВАТЬ ПОЧТУ",
+    light: "СВЕТЛАЯ ТЕМА",
+    dark: "ТЁМНАЯ ТЕМА",
+    hint: "↑↓ ВЫБОР · ENTER ОТКРЫТЬ · ESC ЗАКРЫТЬ",
+  },
   footer: {
     inquiries: "ПО ВСЕМ ВОПРОСАМ ПИШИТЕ НА {email}",
     cv: "CV.PDF",

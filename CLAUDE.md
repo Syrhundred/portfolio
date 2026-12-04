@@ -64,8 +64,9 @@ key rather than reading the pathname.
 
 `ProjectsGrid` (filter state), `LocaleSwitcher` (`usePathname`), `Marker` (an IntersectionObserver
 that draws the highlighter on `*key phrases*` once in view), `AsciiGlobe` (the spinning header
-globe; its first frame renders on the server), `ThemeToggle` and `CopyEmail` (the email link copies
-itself) are the **only** `"use client"`
+globe; its first frame renders on the server), `ThemeToggle`, `CopyEmail` (the email link copies
+itself) and `CommandPalette` (⌘K; its items are built as plain data in `Footer`) are the **only**
+`"use client"`
 components. Keep everything else a Server Component.
 
 Dark mode follows `prefers-color-scheme` until the visitor picks LIGHT/DARK in the footer; the pick

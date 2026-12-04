@@ -30,7 +30,7 @@ export const personJsonLd = {
     addressLocality: "Almaty",
     addressCountry: "KZ",
   },
-  sameAs: [site.linkedin, "https://github.com/Syrhundred"],
+  sameAs: [site.linkedin, site.github],
   knowsAbout: ["React", "Next.js", "TypeScript", "Tauri", "Rust", "Vue", "Nuxt"],
 };
 

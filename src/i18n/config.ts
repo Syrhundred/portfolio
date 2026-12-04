@@ -11,6 +11,13 @@ export const localeLabels: Record<Locale, string> = {
   kk: "KK",
 };
 
+/** Each language named in itself, for the command palette. */
+export const localeNames: Record<Locale, string> = {
+  en: "ENGLISH",
+  ru: "РУССКИЙ",
+  kk: "ҚАЗАҚША",
+};
+
 export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }

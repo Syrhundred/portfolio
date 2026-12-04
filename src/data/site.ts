@@ -6,6 +6,7 @@ export const site = {
   email: "madiev.inc@gmail.com",
   phone: "+7 771 509 3213",
   linkedin: "https://www.linkedin.com/in/syrkhan-madiyev-5b7a11291/",
+  github: "https://github.com/Syrhundred",
   /** Built from cv/cv.tex — `pdflatex -output-directory=public cv/cv.tex`. */
   cv: "/cv.pdf",
 };
