@@ -9,6 +9,10 @@
   --thumb: #f2f2f2;
   --thumb-line: #e4e4e4;
   --paper: #ffffff;
+  /* Body copy next to highlighted phrases; 5.0:1 on white. */
+  --soft: #6b6b6b;
+  /* Highlighter stroke behind *key phrases* (src/components/Rich.tsx). */
+  --marker: #e6f86b;
 
   --globerce: #be4443;
   --freedom-bg: #f4f2ee;
@@ -36,6 +40,8 @@
   --color-thumb: var(--thumb);
   --color-thumb-line: var(--thumb-line);
   --color-paper: var(--paper);
+  --color-soft: var(--soft);
+  --color-marker: var(--marker);
   --color-globerce: var(--globerce);
   --color-freedom-bg: var(--freedom-bg);
   --color-mindwave-bg: var(--mindwave-bg);
@@ -171,6 +177,20 @@
     75%,
     100% {
       scale: 1 1;
+    }
+  }
+}
+
+@theme {
+  /* Highlighter stroke sweeping left to right; driven by scroll position. */
+  --animate-marker: marker linear both;
+
+  @keyframes marker {
+    from {
+      background-size: 0% 62%;
+    }
+    to {
+      background-size: 100% 62%;
     }
   }
 }

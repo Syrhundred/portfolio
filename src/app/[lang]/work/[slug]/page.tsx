@@ -5,6 +5,7 @@ import { CaseHero } from "@/components/CaseHero";
 import { Field } from "@/components/Field";
 import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
+import { Rich } from "@/components/Rich";
 import { work } from "@/data/work";
 import { withLocale } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
@@ -74,9 +75,11 @@ export default async function CasePage({
           <h2 className="text-muted">{dict.casePage.highlights}</h2>
           <ul className="flex flex-col gap-2.5">
             {text.highlights.map((line) => (
-              <li key={line} className="flex gap-3 leading-[1.5]">
+              <li key={line} className="flex gap-3 leading-[1.7] text-soft">
                 <span aria-hidden>—</span>
-                <span>{line}</span>
+                <span>
+                  <Rich text={line} />
+                </span>
               </li>
             ))}
           </ul>

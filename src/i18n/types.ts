@@ -12,6 +12,7 @@ export type CaseText = {
   summary: string;
   dates: string;
   role: string;
+  /** `*PHRASE*` marks the key phrase of a line (rendered by `Rich`). */
   highlights: string[];
 };
 
