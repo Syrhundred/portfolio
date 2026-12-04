@@ -1,3 +1,4 @@
+import { CompanyMark } from "@/components/CompanyMark";
 import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
 import { ProfileHeader } from "@/components/ProfileHeader";
@@ -18,10 +19,13 @@ export default async function WorkPage() {
           const item = dict.cases[slug];
           return (
             <li key={slug} className="flex items-center justify-between gap-4">
-              <div className="flex flex-col gap-[5px]">
-                <h2>{item.company}</h2>
-                <p>{item.summary}</p>
-                <p>{item.dates}</p>
+              <div className="flex items-start gap-4">
+                <CompanyMark slug={slug} />
+                <div className="flex flex-col gap-[5px]">
+                  <h2>{item.company}</h2>
+                  <p>{item.summary}</p>
+                  <p>{item.dates}</p>
+                </div>
               </div>
               <OutlineButton href={withLocale(locale, `/work/${slug}`)}>
                 {dict.actions.view}

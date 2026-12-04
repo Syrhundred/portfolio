@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { JaryqMark } from "@/components/CompanyMark";
 import type { CaseSlug } from "@/data/work";
 
 const frame = "@container aspect-[3/2] w-full max-w-[480px] overflow-hidden";
@@ -56,11 +57,7 @@ function JaryqLogo() {
       aria-label="Jaryq Lab"
       className="font-display flex items-center gap-[3.75cqw] text-[7.1cqw] leading-none tracking-[0.73cqw]"
     >
-      <svg viewBox="0 0 100 100" aria-hidden className="size-[13.3cqw] fill-jaryq">
-        <rect x="8" y="39" width="84" height="22" rx="8" />
-        <rect x="8" y="39" width="84" height="22" rx="8" transform="rotate(60 50 50)" />
-        <rect x="8" y="39" width="84" height="22" rx="8" transform="rotate(120 50 50)" />
-      </svg>
+      <JaryqMark className="size-[13.3cqw] fill-jaryq" />
       <span className="text-jaryq-ink">JARYQ</span>
       <span className="text-jaryq">LAB</span>
     </div>
