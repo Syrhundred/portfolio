@@ -16,7 +16,10 @@ export type Project = {
   id: ProjectId;
   category: ProjectCategory;
   year: string;
-  /** Cover in /public: the project's logo on its brand colour, ~1200×816. */
+  /**
+   * Fallback cover in /public, ~1200×816. Projects with a designed, animated
+   * cover get a branch in `ProjectCover` instead.
+   */
   image?: string;
   href?: string;
 };
@@ -27,21 +30,18 @@ export const projects: Project[] = [
     id: "seruen",
     category: "apps",
     year: "2026",
-    image: "/images/projects/seruen-cover.png",
     href: "https://apps.apple.com/app/seruen/id6823967561",
   },
   {
     id: "edukey",
     category: "websites",
     year: "2026",
-    image: "/images/projects/edukey-cover.png",
     href: "https://edukey.kz/",
   },
   {
     id: "ecosystem",
     category: "apps",
     year: "2026",
-    image: "/images/projects/ecosystem-cover.png",
     href: "https://github.com/Syrhundred/ecosystem",
   },
   { id: "project-4", category: "apps", year: "2025" },

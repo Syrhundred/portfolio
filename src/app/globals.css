@@ -16,6 +16,15 @@
   --jaryq: #ff8e03;
   --jaryq-ink: #0d0d0d;
   --jaryq-bg: #f4f2ee;
+
+  --seruen: #4742cf;
+  --seruen-bg: #d9f36a;
+  --edukey: #11928d;
+  --edukey-bg: #eaf4f3;
+  --ecosystem: #3a54e8;
+  --ecosystem-from: #4a49e5;
+  --ecosystem-to: #2a5fea;
+  --ecosystem-bg: #ecedfc;
 }
 
 @theme inline {
@@ -33,6 +42,14 @@
   --color-jaryq: var(--jaryq);
   --color-jaryq-ink: var(--jaryq-ink);
   --color-jaryq-bg: var(--jaryq-bg);
+  --color-seruen: var(--seruen);
+  --color-seruen-bg: var(--seruen-bg);
+  --color-edukey: var(--edukey);
+  --color-edukey-bg: var(--edukey-bg);
+  --color-ecosystem: var(--ecosystem);
+  --color-ecosystem-from: var(--ecosystem-from);
+  --color-ecosystem-to: var(--ecosystem-to);
+  --color-ecosystem-bg: var(--ecosystem-bg);
 }
 
 @layer base {
@@ -63,6 +80,97 @@
   @keyframes globe {
     to {
       background-position-x: -960px;
+    }
+  }
+}
+
+/* Project cover animations (src/components/ProjectCover.tsx).
+   `card-hover:` fires while the surrounding `.group` card is hovered (on devices
+   that can hover) or keyboard-focused. */
+@custom-variant card-hover {
+  @media (hover: hover) {
+    &:where(.group:hover *) {
+      @slot;
+    }
+  }
+  &:where(.group:focus-visible *) {
+    @slot;
+  }
+}
+
+/* Integer custom properties can be transitioned, and `counter()` prints them —
+   that is how the step / score counters tick up without JavaScript. */
+@property --steps {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --score {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@theme {
+  --animate-step-left: step 0.8s ease-in-out infinite;
+  --animate-step-right: step 0.8s ease-in-out 0.4s infinite;
+  --animate-draw: draw 1.4s ease-out both;
+  --animate-fly: fly 1.8s ease-in-out infinite;
+  --animate-fill: fill 1.8s ease-in-out infinite;
+
+  /* A foot lifts, swings forward and lands. */
+  @keyframes step {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-5px) rotate(-6deg);
+    }
+  }
+
+  /* Paths drawn with pathLength="1" and a dasharray of 1. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* A clipboard card leaves the laptop, arcs over and lands on the phone. */
+  @keyframes fly {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.6);
+    }
+    15% {
+      opacity: 1;
+      transform: translate(10px, -12px) scale(1);
+    }
+    70% {
+      opacity: 1;
+      transform: translate(92px, -12px) scale(1);
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: translate(104px, 0) scale(0.6);
+    }
+  }
+
+  /* The phone's transfer bar fills while the card is in flight. */
+  /* Animates `scale` (not `transform`) because Tailwind's scale-x-0 sets it. */
+  @keyframes fill {
+    0%,
+    20% {
+      scale: 0 1;
+    }
+    75%,
+    100% {
+      scale: 1 1;
     }
   }
 }

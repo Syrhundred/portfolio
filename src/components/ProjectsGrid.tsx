@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import type { Project, ProjectCategory } from "@/data/projects";
+import { ProjectCover } from "@/components/ProjectCover";
 import type { Locale } from "@/i18n/config";
 import { plural } from "@/i18n/format";
 import type { Dictionary } from "@/i18n/types";
@@ -80,21 +80,7 @@ function ProjectCard({
 }) {
   const body = (
     <>
-      <div className="relative flex h-[150px] items-center justify-center overflow-hidden border border-thumb-line bg-thumb">
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt={text.name}
-            fill
-            sizes="(max-width: 440px) 100vw, 220px"
-            className="object-cover"
-          />
-        ) : (
-          <span className="text-[11px] tracking-[0.5px] text-tab-off">
-            {screenshot}
-          </span>
-        )}
-      </div>
+      <ProjectCover project={project} name={text.name} placeholder={screenshot} />
       <div className="flex flex-col gap-[5px]">
         <div className="flex justify-between gap-2">
           <h2 className={project.href ? "group-hover:underline" : undefined}>
