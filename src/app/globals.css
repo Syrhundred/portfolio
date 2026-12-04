@@ -13,6 +13,8 @@
   --soft: #6b6b6b;
   /* Highlighter stroke behind *key phrases* (src/components/Rich.tsx). */
   --marker: #e6f86b;
+  /* Home pin on the ASCII globe. */
+  --pin: #e5484d;
 
   --globerce: #be4443;
   --freedom-bg: #f4f2ee;
@@ -42,6 +44,7 @@
   --color-paper: var(--paper);
   --color-soft: var(--soft);
   --color-marker: var(--marker);
+  --color-pin: var(--pin);
   --color-globerce: var(--globerce);
   --color-freedom-bg: var(--freedom-bg);
   --color-mindwave-bg: var(--mindwave-bg);
