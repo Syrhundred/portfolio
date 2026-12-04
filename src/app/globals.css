@@ -54,3 +54,15 @@
     font-family: var(--font-unbounded), "Unbounded", sans-serif;
   }
 }
+
+/* Spinning globe next to the name: 60 pre-rendered frames in one sprite
+   (public/images/globe.webp, 48px each), shown at 16px and stepped through. */
+@theme {
+  --animate-globe: globe 12s steps(60) infinite;
+
+  @keyframes globe {
+    to {
+      background-position-x: -960px;
+    }
+  }
+}

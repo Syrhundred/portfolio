@@ -17,7 +17,14 @@ export async function ProfileHeader() {
         className="aspect-[3/2] w-full max-w-[480px] object-cover"
       />
       <div className="flex flex-col items-center gap-2 pt-7 pb-8 text-center">
-        <h1>{dict.name}</h1>
+        <h1 className="flex items-center gap-2">
+          {/* Frame 0 faces Kazakhstan, so reduced-motion users see home. */}
+          <span
+            aria-hidden
+            className="inline-block size-4 shrink-0 rounded-full bg-[url(/images/globe.webp)] bg-size-[960px_16px] bg-no-repeat motion-safe:animate-globe"
+          />
+          {dict.name}
+        </h1>
         <p>{dict.role}</p>
       </div>
     </header>
