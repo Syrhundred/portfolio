@@ -38,6 +38,7 @@ export type Dictionary = {
   };
   cases: Record<CaseSlug, CaseText>;
   about: {
+    /** `*PHRASE*` marks key phrases (rendered by `Rich`). */
     intro: string;
     fields: { label: string; lines: string[] }[];
     contact: string;

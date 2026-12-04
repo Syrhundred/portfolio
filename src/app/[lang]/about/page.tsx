@@ -6,6 +6,7 @@ import { ProfileHeader } from "@/components/ProfileHeader";
 import { Tabs } from "@/components/Tabs";
 import { phoneHref, site } from "@/data/site";
 import { getI18n } from "@/i18n/dictionary";
+import { Rich } from "@/components/Rich";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { dict } = await getI18n();
@@ -20,7 +21,9 @@ export default async function AboutPage() {
       <ProfileHeader />
       <Tabs active="about" />
       <div className="flex w-full max-w-[500px] flex-col gap-9 px-5 pt-7">
-        <p className="leading-[1.6]">{dict.about.intro}</p>
+        <p className="leading-[1.7] text-soft">
+          <Rich text={dict.about.intro} />
+        </p>
         {dict.about.fields.map((field) => (
           <Field key={field.label} label={field.label} lines={field.lines} />
         ))}
