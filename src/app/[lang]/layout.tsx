@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Unbounded } from "next/font/google";
 import { lang } from "next/root-params";
@@ -46,6 +48,10 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       </head>
       <body className="font-primary min-h-full text-[13px] leading-[1.3] tracking-[0.6px] text-ink">
         {children}
+        {/* Page views and Core Web Vitals; no-ops outside Vercel. Both need
+            enabling in the Vercel dashboard (Analytics, Speed Insights). */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
