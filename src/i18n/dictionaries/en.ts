@@ -2,7 +2,7 @@ import type { Dictionary } from "@/i18n/types";
 
 export const en: Dictionary = {
   name: "SYRKHAN MADIYEV",
-  role: "FRONTEND DEVELOPER 2026",
+  role: "FRONTEND DEVELOPER",
   nav: { work: "WORK EXPERIENCE", projects: "PROJECTS", about: "ABOUT" },
   actions: {
     view: "VIEW",

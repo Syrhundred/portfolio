@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/types";
 export const ru: Dictionary = {
   // Latin, as on the English page. Replace with "СЫРХАН МАДИЕВ" if you prefer.
   name: "SYRKHAN MADIYEV",
-  role: "ФРОНТЕНД-РАЗРАБОТЧИК 2026",
+  role: "ФРОНТЕНД-РАЗРАБОТЧИК",
   nav: { work: "ОПЫТ", projects: "ПРОЕКТЫ", about: "ОБО МНЕ" },
   actions: {
     view: "СМОТРЕТЬ",

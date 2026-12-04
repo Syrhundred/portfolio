@@ -3,7 +3,7 @@ import type { Dictionary } from "@/i18n/types";
 export const kk: Dictionary = {
   // Latin, as on the English page. Replace with "СЫРХАН МӘДИЕВ" if you prefer.
   name: "SYRKHAN MADIYEV",
-  role: "ФРОНТЕНД-ӘЗІРЛЕУШІ 2026",
+  role: "ФРОНТЕНД-ӘЗІРЛЕУШІ",
   nav: { work: "ТӘЖІРИБЕ", projects: "ЖОБАЛАР", about: "МЕН ТУРАЛЫ" },
   actions: {
     view: "КӨРУ",
