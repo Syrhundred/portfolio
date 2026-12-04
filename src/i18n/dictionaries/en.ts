@@ -135,21 +135,6 @@ export const en: Dictionary = {
         description:
           "CLIPBOARD AND FILE SYNC ACROSS LINUX, WINDOWS, MACOS, ANDROID AND IOS OVER THE LAN. RUST CORE, TAURI, EXPO, NOISE-ENCRYPTED PAIRING.",
       },
-      "project-4": {
-        name: "PROJECT NAME",
-        type: "MOBILE APP",
-        description: "SHORT ONE-LINE DESCRIPTION OF WHAT IT DOES.",
-      },
-      "project-5": {
-        name: "PROJECT NAME",
-        type: "WEBSITE",
-        description: "LANDING PAGE OR SITE BUILT FOR A CLIENT.",
-      },
-      "project-6": {
-        name: "PROJECT NAME",
-        type: "OPEN SOURCE",
-        description: "LIBRARY, PLUGIN OR EXPERIMENT.",
-      },
     },
   },
   footer: {

@@ -32,19 +32,26 @@ export function ProjectsGrid({
     <section className="flex w-full max-w-[500px] flex-col gap-7 px-5 pt-6">
       <div className="flex items-center justify-between gap-4 text-[11px] tracking-[0.5px]">
         <div className="flex flex-wrap gap-4">
-          {filterOrder.map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setFilter(key)}
-              aria-pressed={filter === key}
-              className={`cursor-pointer transition-colors ${
-                filter === key ? "text-ink underline" : "text-muted hover:text-ink"
-              }`}
-            >
-              {t.filters[key]}
-            </button>
-          ))}
+          {filterOrder
+            .filter(
+              (key) =>
+                key === "all" || projects.some((p) => p.category === key),
+            )
+            .map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setFilter(key)}
+                aria-pressed={filter === key}
+                className={`cursor-pointer transition-colors ${
+                  filter === key
+                    ? "text-ink underline"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {t.filters[key]}
+              </button>
+            ))}
         </div>
         <p className="shrink-0 text-muted">
           {plural(locale, t.count, pad(visible.length))}
@@ -80,7 +87,11 @@ function ProjectCard({
 }) {
   const body = (
     <>
-      <ProjectCover project={project} name={text.name} placeholder={screenshot} />
+      <ProjectCover
+        project={project}
+        name={text.name}
+        placeholder={screenshot}
+      />
       <div className="flex flex-col gap-[5px]">
         <div className="flex justify-between gap-2">
           <h2 className={project.href ? "group-hover:underline" : undefined}>
@@ -100,7 +111,12 @@ function ProjectCard({
 
   const className = "group flex flex-col gap-[14px]";
   return project.href ? (
-    <a href={project.href} target="_blank" rel="noreferrer" className={className}>
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noreferrer"
+      className={className}
+    >
       {body}
     </a>
   ) : (

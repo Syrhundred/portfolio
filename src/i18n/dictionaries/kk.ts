@@ -140,21 +140,6 @@ export const kk: Dictionary = {
         description:
           "LINUX, WINDOWS, MACOS, ANDROID ЖӘНЕ IOS АРАСЫНДА ЖЕРГІЛІКТІ ЖЕЛІ АРҚЫЛЫ АЛМАСУ БУФЕРІ МЕН ФАЙЛДАРДЫ СИНХРОНДАУ. RUST ЯДРОСЫ, TAURI, EXPO, NOISE ШИФРЛАУЫ.",
       },
-      "project-4": {
-        name: "ЖОБА АТАУЫ",
-        type: "МОБИЛЬДІ ҚОСЫМША",
-        description: "НЕ ІСТЕЙТІНІ ТУРАЛЫ БІР ЖОЛДЫҚ ҚЫСҚА СИПАТТАМА.",
-      },
-      "project-5": {
-        name: "ЖОБА АТАУЫ",
-        type: "САЙТ",
-        description: "КЛИЕНТКЕ АРНАЛҒАН ЛЕНДИНГ НЕМЕСЕ САЙТ.",
-      },
-      "project-6": {
-        name: "ЖОБА АТАУЫ",
-        type: "OPEN SOURCE",
-        description: "КІТАПХАНА, ПЛАГИН НЕМЕСЕ ЭКСПЕРИМЕНТ.",
-      },
     },
   },
   footer: {

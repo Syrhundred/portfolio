@@ -144,21 +144,6 @@ export const ru: Dictionary = {
         description:
           "СИНХРОНИЗАЦИЯ БУФЕРА ОБМЕНА И ФАЙЛОВ МЕЖДУ LINUX, WINDOWS, MACOS, ANDROID И IOS ПО ЛОКАЛЬНОЙ СЕТИ. ЯДРО НА RUST, TAURI, EXPO, ШИФРОВАНИЕ NOISE.",
       },
-      "project-4": {
-        name: "НАЗВАНИЕ ПРОЕКТА",
-        type: "МОБИЛЬНОЕ ПРИЛОЖЕНИЕ",
-        description: "КОРОТКОЕ ОПИСАНИЕ В ОДНУ СТРОКУ.",
-      },
-      "project-5": {
-        name: "НАЗВАНИЕ ПРОЕКТА",
-        type: "САЙТ",
-        description: "ЛЕНДИНГ ИЛИ САЙТ ДЛЯ КЛИЕНТА.",
-      },
-      "project-6": {
-        name: "НАЗВАНИЕ ПРОЕКТА",
-        type: "OPEN SOURCE",
-        description: "БИБЛИОТЕКА, ПЛАГИН ИЛИ ЭКСПЕРИМЕНТ.",
-      },
     },
   },
   footer: {
