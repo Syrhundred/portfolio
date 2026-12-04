@@ -1,6 +1,8 @@
 export const site = {
   name: "SYRKHAN MADIYEV",
-  role: "FRONTEND DEVELOPER 2026",
+  role: "FRONTEND DEVELOPER",
+  /** Production origin — metadataBase, sitemap, robots, JSON-LD. */
+  url: "https://syrkhanmadiyev.vercel.app",
   email: "madiev.inc@gmail.com",
   phone: "+7 771 509 3213",
   linkedin: "https://www.linkedin.com/in/syrkhan-madiyev-5b7a11291/",

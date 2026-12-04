@@ -12,6 +12,10 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1] ?? "";
 
+  // Generated link-preview images are addressed by their real route
+  // (`/en/opengraph-image`); crawlers should get them without a redirect.
+  if (pathname.endsWith("/opengraph-image")) return NextResponse.next();
+
   if (first === defaultLocale) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(defaultLocale.length + 1) || "/";

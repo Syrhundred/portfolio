@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Unbounded } from "next/font/google";
 import { lang } from "next/root-params";
+import { site } from "@/data/site";
 import { locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
 import "../globals.css";
@@ -25,6 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const { dict } = await getI18n();
   return {
+    metadataBase: new URL(site.url),
     title: dict.meta.home.title,
     description: dict.meta.home.description,
   };
