@@ -180,17 +180,3 @@
     }
   }
 }
-
-@theme {
-  /* Highlighter stroke sweeping left to right; driven by scroll position. */
-  --animate-marker: marker linear both;
-
-  @keyframes marker {
-    from {
-      background-size: 0% 62%;
-    }
-    to {
-      background-size: 100% 62%;
-    }
-  }
-}

@@ -62,7 +62,8 @@ Every page is `<PageShell>` (main + spacer + `<Footer>`) wrapping `<ProfileHeade
 `<Tabs active="…" />`. `Tabs` owns the nav list and its `TabKey` union; each page passes its own
 key rather than reading the pathname.
 
-`ProjectsGrid` (filter state) and `LocaleSwitcher` (`usePathname`) are the **only** `"use client"`
+`ProjectsGrid` (filter state), `LocaleSwitcher` (`usePathname`) and `Marker` (an IntersectionObserver
+that draws the highlighter on `*key phrases*` once in view) are the **only** `"use client"`
 components. Keep everything else a Server Component.
 
 ## Internationalization

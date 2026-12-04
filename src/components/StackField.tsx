@@ -1,6 +1,6 @@
 /**
  * A labelled tech stack shown as chips. `stack` is a comma-separated list;
- * entries wrapped in `*…*` are the core of the stack and get a filled chip.
+ * entries wrapped in `*…*` are the core of the stack and get an ink outline.
  */
 export function StackField({ label, stack }: { label: string; stack: string }) {
   const items = stack.split(/,\s*/).map((raw) => ({
@@ -15,7 +15,7 @@ export function StackField({ label, stack }: { label: string; stack: string }) {
           <li
             key={name}
             className={`border px-2 py-[3px] text-[11px] tracking-[0.5px] ${
-              core ? "border-ink bg-ink text-paper" : "border-line text-ink"
+              core ? "border-ink text-ink" : "border-thumb-line text-soft"
             }`}
           >
             {name}
