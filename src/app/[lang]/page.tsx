@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { CompanyMark } from "@/components/CompanyMark";
 import { OutlineButton } from "@/components/OutlineButton";
@@ -7,12 +8,22 @@ import { Tabs } from "@/components/Tabs";
 import { work } from "@/data/work";
 import { withLocale } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
+import { alternates, jsonLd, personJsonLd } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale } = await getI18n();
+  return { alternates: alternates(locale, "/") };
+}
 
 export default async function WorkPage() {
   const { locale, dict } = await getI18n();
 
   return (
     <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }}
+      />
       <ProfileHeader />
       <Tabs active="work" />
       <ul className="flex w-full max-w-[500px] flex-col gap-9 px-5 pt-6">

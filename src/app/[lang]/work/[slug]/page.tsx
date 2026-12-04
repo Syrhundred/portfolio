@@ -12,6 +12,7 @@ import { work } from "@/data/work";
 import { withLocale } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
+import { alternates } from "@/lib/seo";
 
 export function generateStaticParams() {
   return work.map(({ slug }) => ({ slug }));
@@ -29,12 +30,12 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { dict } = await getI18n();
+  const { locale, dict } = await getI18n();
   const item = work.find((w) => w.slug === slug);
+  if (!item) return { title: dict.meta.home.title };
   return {
-    title: item
-      ? fill(dict.meta.case, { company: dict.cases[item.slug].company })
-      : dict.meta.home.title,
+    title: fill(dict.meta.case, { company: dict.cases[item.slug].company }),
+    alternates: alternates(locale, `/work/${item.slug}`),
   };
 }
 

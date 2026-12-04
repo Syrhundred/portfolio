@@ -5,10 +5,11 @@ import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { Tabs } from "@/components/Tabs";
 import { projects } from "@/data/projects";
 import { getI18n } from "@/i18n/dictionary";
+import { alternates } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { dict } = await getI18n();
-  return { title: dict.meta.projects };
+  const { locale, dict } = await getI18n();
+  return { title: dict.meta.projects, alternates: alternates(locale, "/projects") };
 }
 
 export default async function ProjectsPage() {

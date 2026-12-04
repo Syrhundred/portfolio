@@ -7,12 +7,13 @@ import { ProfileHeader } from "@/components/ProfileHeader";
 import { Tabs } from "@/components/Tabs";
 import { phoneHref, site } from "@/data/site";
 import { getI18n } from "@/i18n/dictionary";
+import { alternates } from "@/lib/seo";
 import { Rich } from "@/components/Rich";
 import { StackField } from "@/components/StackField";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { dict } = await getI18n();
-  return { title: dict.meta.about };
+  const { locale, dict } = await getI18n();
+  return { title: dict.meta.about, alternates: alternates(locale, "/about") };
 }
 
 export default async function AboutPage() {
