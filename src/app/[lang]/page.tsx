@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import { CompanyMark } from "@/components/CompanyMark";
 import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
@@ -20,9 +21,14 @@ export default async function WorkPage() {
           return (
             <li key={slug} className="flex items-center justify-between gap-4">
               <div className="flex items-start gap-4">
-                <CompanyMark slug={slug} />
+                {/* Morphs into the case page's hero and title (see globals.css). */}
+                <ViewTransition name={`mark-${slug}`} share="morph" default="none">
+                  <CompanyMark slug={slug} />
+                </ViewTransition>
                 <div className="flex flex-col gap-[5px]">
-                  <h2>{item.company}</h2>
+                  <ViewTransition name={`company-${slug}`} share="morph" default="none">
+                    <h2>{item.company}</h2>
+                  </ViewTransition>
                   <p className="text-[11px] tracking-[0.5px] text-muted">
                     {item.companyAbout}
                   </p>

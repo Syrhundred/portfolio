@@ -222,3 +222,38 @@
     }
   }
 }
+
+/* View transitions. Route changes crossfade the page (the browser's default
+   for the root); the company mark and name in the work list morph into the
+   case page's hero and title (`share="morph"` on their <ViewTransition>). */
+::view-transition-group(.morph) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+  overflow: clip;
+}
+/* The square logo tile and the wide hero differ in shape: crop each snapshot
+   to the box instead of stretching it. */
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

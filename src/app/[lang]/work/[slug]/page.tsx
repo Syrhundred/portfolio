@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { CaseHero } from "@/components/CaseHero";
 import { Field } from "@/components/Field";
 import { OutlineButton } from "@/components/OutlineButton";
@@ -58,10 +59,14 @@ export default async function CasePage({
         </span>
       </div>
 
-      <CaseHero slug={item.slug} />
+      <ViewTransition name={`mark-${item.slug}`} share="morph" default="none">
+        <CaseHero slug={item.slug} />
+      </ViewTransition>
 
       <div className="flex flex-col items-center gap-2 pt-7 pb-8 text-center">
-        <h1>{text.company}</h1>
+        <ViewTransition name={`company-${item.slug}`} share="morph" default="none">
+          <h1>{text.company}</h1>
+        </ViewTransition>
         <p className="text-[11px] tracking-[0.5px] text-muted">
           {text.companyAbout}
         </p>
