@@ -31,6 +31,10 @@ export type Dictionary = {
     back: string;
     cv: string;
     linkedin: string;
+    /** Tooltip on the email link, which copies the address. */
+    copyEmail: string;
+    /** Shown in place of the email for a moment after copying. */
+    copied: string;
   };
   /** The 404 page. `title` is the browser tab title. */
   notFound: {

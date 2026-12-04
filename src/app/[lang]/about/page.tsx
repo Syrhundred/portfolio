@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CopyEmail } from "@/components/CopyEmail";
 import { Field } from "@/components/Field";
 import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
@@ -35,9 +36,12 @@ export default async function AboutPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <div className="flex flex-col gap-[5px]">
             <h2 className="text-muted">{dict.about.contact}</h2>
-            <a href={`mailto:${site.email}`} className="hover:underline">
-              {site.email.toUpperCase()}
-            </a>
+            <CopyEmail
+              email={site.email}
+              hint={dict.actions.copyEmail}
+              copied={dict.actions.copied}
+              className="hover:underline"
+            />
             <a href={phoneHref} className="hover:underline">
               {site.phone}
             </a>

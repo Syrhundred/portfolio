@@ -10,6 +10,8 @@ export const ru: Dictionary = {
     back: "НАЗАД",
     cv: "РЕЗЮМЕ",
     linkedin: "LINKEDIN",
+    copyEmail: "Скопировать почту",
+    copied: "СКОПИРОВАНО",
   },
   notFound: {
     title: "Страница не найдена — Syrkhan Madiyev",

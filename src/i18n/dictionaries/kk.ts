@@ -10,6 +10,8 @@ export const kk: Dictionary = {
     back: "АРТҚА",
     cv: "ТҮЙІНДЕМЕ",
     linkedin: "LINKEDIN",
+    copyEmail: "Поштаны көшіру",
+    copied: "КӨШІРІЛДІ",
   },
   notFound: {
     title: "Бет табылмады — Syrkhan Madiyev",

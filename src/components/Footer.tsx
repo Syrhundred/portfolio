@@ -1,3 +1,4 @@
+import { CopyEmail } from "@/components/CopyEmail";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { phoneHref, site } from "@/data/site";
@@ -13,9 +14,12 @@ export async function Footer() {
     <footer className="flex flex-col items-center gap-2 text-center text-[9px] leading-[1.33] tracking-[0.4px] text-muted">
       <p>
         {before}
-        <a href={`mailto:${site.email}`} className={link}>
-          {site.email.toUpperCase()}
-        </a>
+        <CopyEmail
+          email={site.email}
+          hint={dict.actions.copyEmail}
+          copied={dict.actions.copied}
+          className={link}
+        />
         {after}
       </p>
       <p className="whitespace-pre">

@@ -9,6 +9,8 @@ export const en: Dictionary = {
     back: "BACK",
     cv: "CV",
     linkedin: "LINKEDIN",
+    copyEmail: "Copy email",
+    copied: "COPIED",
   },
   notFound: {
     title: "Not found — Syrkhan Madiyev",
