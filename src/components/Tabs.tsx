@@ -25,7 +25,7 @@ export async function Tabs({ active }: { active: TabKey }) {
             className={`flex flex-1 justify-center pb-[14px] transition-colors ${
               isActive
                 ? "border-b-2 border-ink text-ink"
-                : "border-b border-line text-tab-off hover:text-ink"
+                : "border-b border-line text-muted hover:text-ink"
             }`}
           >
             {dict.nav[tab.key]}

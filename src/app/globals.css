@@ -3,7 +3,9 @@
 :root {
   color-scheme: light;
   --ink: #111111;
-  --muted: #9a9a9a;
+  /* 4.7:1 on white: secondary text still passes WCAG AA. */
+  --muted: #737373;
+  /* Decorative only (globe sea, empty covers): too light for text. */
   --tab-off: #bdbdbd;
   --line: #c8c8c8;
   --rule: #eeeeee;

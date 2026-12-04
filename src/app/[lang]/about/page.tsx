@@ -35,15 +35,17 @@ export default async function AboutPage() {
           )
         ))}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <div className="flex flex-col gap-[5px]">
-            <h2 className="text-muted">{dict.about.contact}</h2>
+          {/* Links are 24px tall (touch-target minimum); no gap keeps the
+              rhythm of the other fields. */}
+          <div className="flex flex-col">
+            <h2 className="pb-[2px] text-muted">{dict.about.contact}</h2>
             <CopyEmail
               email={site.email}
               hint={dict.actions.copyEmail}
               copied={dict.actions.copied}
-              className="hover:underline"
+              className="flex min-h-6 items-center hover:underline"
             />
-            <a href={phoneHref} className="hover:underline">
+            <a href={phoneHref} className="flex min-h-6 items-center hover:underline">
               {site.phone}
             </a>
           </div>
