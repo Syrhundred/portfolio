@@ -23,6 +23,9 @@ export default async function WorkPage() {
                 <CompanyMark slug={slug} />
                 <div className="flex flex-col gap-[5px]">
                   <h2>{item.company}</h2>
+                  <p className="text-[11px] tracking-[0.5px] text-muted">
+                    {item.companyAbout}
+                  </p>
                   <p>{item.summary}</p>
                   <p>{item.dates}</p>
                 </div>

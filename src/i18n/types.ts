@@ -8,6 +8,8 @@ export type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>> & {
 
 export type CaseText = {
   company: string;
+  /** What the company is, e.g. "OUTSOURCING COMPANY". */
+  companyAbout: string;
   project: string;
   summary: string;
   dates: string;

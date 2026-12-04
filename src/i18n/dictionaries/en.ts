@@ -19,6 +19,7 @@ export const en: Dictionary = {
   cases: {
     "globerce-capital": {
       company: "GLOBERCE CAPITAL",
+      companyAbout: "OUTSOURCING COMPANY FOR FREEDOM BANK",
       project: "CARDKIOSK — CARD ISSUANCE TERMINAL",
       summary: "CARDKIOSK — TAURI, RUST, REACT",
       dates: "JAN 2026 — PRESENT",
@@ -34,6 +35,7 @@ export const en: Dictionary = {
     },
     "jaryq-lab": {
       company: "JARYQ LAB",
+      companyAbout: "OUTSOURCING COMPANY",
       project: "CLIENT WEB APPLICATIONS",
       summary: "NEXT.JS, ZUSTAND, STORYBOOK",
       dates: "AUG 2025 — JAN 2026",
@@ -47,8 +49,9 @@ export const en: Dictionary = {
     },
     mindwave: {
       company: "MINDWAVE",
-      project: "EDUCATIONAL PLATFORM",
-      summary: "NUXT.JS EDUCATION PLATFORM",
+      companyAbout: "EDUCATIONAL PLATFORM",
+      project: "PLATFORM INTERFACES & LANDING PAGES",
+      summary: "NUXT.JS, TYPESCRIPT, TAILWINDCSS",
       dates: "AUG 2024 — AUG 2025",
       role: "FRONTEND DEVELOPER",
       highlights: [

@@ -20,6 +20,7 @@ export const ru: Dictionary = {
   cases: {
     "globerce-capital": {
       company: "GLOBERCE CAPITAL",
+      companyAbout: "АУТСОРС-КОМПАНИЯ FREEDOM BANK",
       project: "CARDKIOSK — ТЕРМИНАЛ ВЫПУСКА КАРТ",
       summary: "CARDKIOSK — TAURI, RUST, REACT",
       dates: "ЯНВ 2026 — СЕЙЧАС",
@@ -35,6 +36,7 @@ export const ru: Dictionary = {
     },
     "jaryq-lab": {
       company: "JARYQ LAB",
+      companyAbout: "АУТСОРС-КОМПАНИЯ",
       project: "КЛИЕНТСКИЕ ВЕБ-ПРИЛОЖЕНИЯ",
       summary: "NEXT.JS, ZUSTAND, STORYBOOK",
       dates: "АВГ 2025 — ЯНВ 2026",
@@ -48,8 +50,9 @@ export const ru: Dictionary = {
     },
     mindwave: {
       company: "MINDWAVE",
-      project: "ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА",
-      summary: "ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА НА NUXT.JS",
+      companyAbout: "ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА",
+      project: "ИНТЕРФЕЙСЫ ПЛАТФОРМЫ И ЛЕНДИНГИ",
+      summary: "NUXT.JS, TYPESCRIPT, TAILWINDCSS",
       dates: "АВГ 2024 — АВГ 2025",
       role: "ФРОНТЕНД-РАЗРАБОТЧИК",
       highlights: [

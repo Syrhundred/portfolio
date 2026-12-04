@@ -62,6 +62,9 @@ export default async function CasePage({
 
       <div className="flex flex-col items-center gap-2 pt-7 pb-8 text-center">
         <h1>{text.company}</h1>
+        <p className="text-[11px] tracking-[0.5px] text-muted">
+          {text.companyAbout}
+        </p>
         <p>{text.project}</p>
         <p className="text-muted">{text.dates}</p>
       </div>

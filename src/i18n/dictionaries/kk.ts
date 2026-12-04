@@ -20,6 +20,7 @@ export const kk: Dictionary = {
   cases: {
     "globerce-capital": {
       company: "GLOBERCE CAPITAL",
+      companyAbout: "FREEDOM BANK-ТІҢ АУТСОРС КОМПАНИЯСЫ",
       project: "CARDKIOSK — КАРТА ШЫҒАРУ ТЕРМИНАЛЫ",
       summary: "CARDKIOSK — TAURI, RUST, REACT",
       dates: "ҚАҢ 2026 — ҚАЗІРГЕ ДЕЙІН",
@@ -35,6 +36,7 @@ export const kk: Dictionary = {
     },
     "jaryq-lab": {
       company: "JARYQ LAB",
+      companyAbout: "АУТСОРС КОМПАНИЯСЫ",
       project: "КЛИЕНТТІК ВЕБ ҚОСЫМШАЛАР",
       summary: "NEXT.JS, ZUSTAND, STORYBOOK",
       dates: "ТАМ 2025 — ҚАҢ 2026",
@@ -48,8 +50,9 @@ export const kk: Dictionary = {
     },
     mindwave: {
       company: "MINDWAVE",
-      project: "БІЛІМ БЕРУ ПЛАТФОРМАСЫ",
-      summary: "NUXT.JS НЕГІЗІНДЕГІ БІЛІМ БЕРУ ПЛАТФОРМАСЫ",
+      companyAbout: "БІЛІМ БЕРУ ПЛАТФОРМАСЫ",
+      project: "ПЛАТФОРМА ИНТЕРФЕЙСТЕРІ МЕН ЛЕНДИНГТЕР",
+      summary: "NUXT.JS, TYPESCRIPT, TAILWINDCSS",
       dates: "ТАМ 2024 — ТАМ 2025",
       role: "ФРОНТЕНД-ӘЗІРЛЕУШІ",
       highlights: [
