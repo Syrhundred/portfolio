@@ -16,10 +16,8 @@ export type Project = {
   id: ProjectId;
   category: ProjectCategory;
   year: string;
-  /** Path in /public, e.g. "/images/projects/my-app.png" */
+  /** Cover in /public: the project's logo on its brand colour, ~1200×816. */
   image?: string;
-  /** Square app icon / logo mark in /public, shown next to the name. */
-  logo?: string;
   href?: string;
 };
 
@@ -29,24 +27,21 @@ export const projects: Project[] = [
     id: "seruen",
     category: "apps",
     year: "2026",
-    image: "/images/projects/seruen.png",
-    logo: "/images/projects/seruen-logo.png",
+    image: "/images/projects/seruen-cover.png",
     href: "https://apps.apple.com/app/seruen/id6823967561",
   },
   {
     id: "edukey",
     category: "websites",
     year: "2026",
-    image: "/images/projects/edukey.png",
-    logo: "/images/projects/edukey-logo.png",
+    image: "/images/projects/edukey-cover.png",
     href: "https://edukey.kz/",
   },
   {
     id: "ecosystem",
     category: "apps",
     year: "2026",
-    image: "/images/projects/ecosystem.png",
-    logo: "/images/projects/ecosystem-logo.png",
+    image: "/images/projects/ecosystem-cover.png",
     href: "https://github.com/Syrhundred/ecosystem",
   },
   { id: "project-4", category: "apps", year: "2025" },
