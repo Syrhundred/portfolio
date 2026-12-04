@@ -73,25 +73,29 @@ export const ru: Dictionary = {
         ],
       },
       {
+        stack: true,
         label: "ФРОНТЕНД И ДЕСКТОП",
-        lines: ["REACT 18, NEXT.JS, VUE, NUXT.JS, TAURI (RUST), TYPESCRIPT"],
+        lines: ["*REACT 18*, *NEXT.JS*, VUE, NUXT.JS, *TAURI (RUST)*, *TYPESCRIPT*"],
       },
       {
+        stack: true,
         label: "СОСТОЯНИЕ И МАРШРУТИЗАЦИЯ",
         lines: [
-          "REDUX TOOLKIT, RTK QUERY, TANSTACK QUERY, TANSTACK ROUTER, ZUSTAND, PINIA",
+          "*REDUX TOOLKIT*, RTK QUERY, *TANSTACK QUERY*, TANSTACK ROUTER, ZUSTAND, PINIA",
         ],
       },
       {
+        stack: true,
         label: "СТИЛИ И ФОРМЫ",
         lines: [
-          "TAILWINDCSS, SCSS, ANT DESIGN, MATERIAL UI, REACT HOOK FORM, VALIBOT",
+          "*TAILWINDCSS*, SCSS, ANT DESIGN, MATERIAL UI, REACT HOOK FORM, VALIBOT",
         ],
       },
       {
+        stack: true,
         label: "ОБОРУДОВАНИЕ И ИНСТРУМЕНТЫ",
         lines: [
-          "REGULA SDK, SERIAL PORT, MEDIA FOUNDATION, GITLAB CI/CD, SEMANTIC-RELEASE, STORYBOOK, BIOME",
+          "*REGULA SDK*, *SERIAL PORT*, MEDIA FOUNDATION, GITLAB CI/CD, SEMANTIC-RELEASE, STORYBOOK, BIOME",
         ],
       },
       {

@@ -40,7 +40,11 @@ export type Dictionary = {
   about: {
     /** `*PHRASE*` marks key phrases (rendered by `Rich`). */
     intro: string;
-    fields: { label: string; lines: string[] }[];
+    /**
+     * `stack: true` renders the single line as tech chips (`StackField`);
+     * `*NAME*` marks the core technologies.
+     */
+    fields: { label: string; lines: string[]; stack?: boolean }[];
     contact: string;
   };
   projectsPage: {

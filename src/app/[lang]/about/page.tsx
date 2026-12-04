@@ -7,6 +7,7 @@ import { Tabs } from "@/components/Tabs";
 import { phoneHref, site } from "@/data/site";
 import { getI18n } from "@/i18n/dictionary";
 import { Rich } from "@/components/Rich";
+import { StackField } from "@/components/StackField";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { dict } = await getI18n();
@@ -25,7 +26,11 @@ export default async function AboutPage() {
           <Rich text={dict.about.intro} />
         </p>
         {dict.about.fields.map((field) => (
-          <Field key={field.label} label={field.label} lines={field.lines} />
+          field.stack ? (
+            <StackField key={field.label} label={field.label} stack={field.lines[0]} />
+          ) : (
+            <Field key={field.label} label={field.label} lines={field.lines} />
+          )
         ))}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <div className="flex flex-col gap-[5px]">

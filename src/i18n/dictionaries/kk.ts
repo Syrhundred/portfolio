@@ -73,25 +73,29 @@ export const kk: Dictionary = {
         ],
       },
       {
+        stack: true,
         label: "ФРОНТЕНД ЖӘНЕ ДЕСКТОП",
-        lines: ["REACT 18, NEXT.JS, VUE, NUXT.JS, TAURI (RUST), TYPESCRIPT"],
+        lines: ["*REACT 18*, *NEXT.JS*, VUE, NUXT.JS, *TAURI (RUST)*, *TYPESCRIPT*"],
       },
       {
+        stack: true,
         label: "КҮЙ ЖӘНЕ МАРШРУТТАУ",
         lines: [
-          "REDUX TOOLKIT, RTK QUERY, TANSTACK QUERY, TANSTACK ROUTER, ZUSTAND, PINIA",
+          "*REDUX TOOLKIT*, RTK QUERY, *TANSTACK QUERY*, TANSTACK ROUTER, ZUSTAND, PINIA",
         ],
       },
       {
+        stack: true,
         label: "СТИЛЬДЕР ЖӘНЕ ФОРМАЛАР",
         lines: [
-          "TAILWINDCSS, SCSS, ANT DESIGN, MATERIAL UI, REACT HOOK FORM, VALIBOT",
+          "*TAILWINDCSS*, SCSS, ANT DESIGN, MATERIAL UI, REACT HOOK FORM, VALIBOT",
         ],
       },
       {
+        stack: true,
         label: "ЖАБДЫҚ ЖӘНЕ ҚҰРАЛДАР",
         lines: [
-          "REGULA SDK, SERIAL PORT, MEDIA FOUNDATION, GITLAB CI/CD, SEMANTIC-RELEASE, STORYBOOK, BIOME",
+          "*REGULA SDK*, *SERIAL PORT*, MEDIA FOUNDATION, GITLAB CI/CD, SEMANTIC-RELEASE, STORYBOOK, BIOME",
         ],
       },
       {

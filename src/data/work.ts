@@ -8,7 +8,7 @@ export type CaseSlug = "globerce-capital" | "jaryq-lab" | "mindwave";
 
 export type CaseStudy = {
   slug: CaseSlug;
-  /** Tech names — identical in every locale. */
+  /** Tech names — identical in every locale. `*NAME*` marks the core of the stack. */
   stack: string;
 };
 
@@ -16,15 +16,15 @@ export const work: CaseStudy[] = [
   {
     slug: "globerce-capital",
     stack:
-      "TAURI (RUST), REACT 18, TYPESCRIPT, RTK QUERY, TANSTACK ROUTER, REACT HOOK FORM, VALIBOT",
+      "*TAURI (RUST)*, *REACT 18*, *TYPESCRIPT*, RTK QUERY, TANSTACK ROUTER, REACT HOOK FORM, VALIBOT",
   },
   {
     slug: "jaryq-lab",
     stack:
-      "NEXT.JS, REACT, ZUSTAND, PINIA, REDUX SAGA, TANSTACK QUERY, RTK QUERY, STORYBOOK, CHROMATIC",
+      "*NEXT.JS*, *REACT*, ZUSTAND, PINIA, REDUX SAGA, TANSTACK QUERY, RTK QUERY, STORYBOOK, CHROMATIC",
   },
   {
     slug: "mindwave",
-    stack: "NUXT.JS, TYPESCRIPT, TAILWINDCSS, SCSS, ANT DESIGN",
+    stack: "*NUXT.JS*, *TYPESCRIPT*, TAILWINDCSS, SCSS, ANT DESIGN",
   },
 ];

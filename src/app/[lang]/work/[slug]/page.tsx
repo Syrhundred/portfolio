@@ -6,6 +6,7 @@ import { Field } from "@/components/Field";
 import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
 import { Rich } from "@/components/Rich";
+import { StackField } from "@/components/StackField";
 import { work } from "@/data/work";
 import { withLocale } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
@@ -69,7 +70,7 @@ export default async function CasePage({
 
       <article className="flex w-full max-w-[500px] flex-col gap-9 px-5 pt-7">
         <Field label={dict.casePage.role} lines={[text.role]} />
-        <Field label={dict.casePage.stack} lines={[item.stack]} />
+        <StackField label={dict.casePage.stack} stack={item.stack} />
 
         <div className="flex flex-col gap-2.5">
           <h2 className="text-muted">{dict.casePage.highlights}</h2>
