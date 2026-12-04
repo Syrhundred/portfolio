@@ -115,10 +115,11 @@ export const kk: Dictionary = {
     count: { other: "{count} ЖОБА" },
     screenshot: "СКРИНШОТ",
     items: {
-      "project-1": {
-        name: "ЖОБА АТАУЫ",
-        type: "ВЕБ ҚОСЫМША",
-        description: "НЕ ІСТЕЙТІНІ ТУРАЛЫ БІР ЖОЛДЫҚ ҚЫСҚА СИПАТТАМА.",
+      seruen: {
+        name: "SERUEN",
+        type: "iOS ҚОСЫМШАСЫ",
+        description:
+          "ЖАБЫҚ БЕЛСЕНДІЛІК ШЕҢБЕРІ: APPLE HEALTH-ТАН ҚАДАМДАР, ТІЗБЕКТЕР ЖӘНЕ ЖАҚЫН АДАМДАРДЫҢ ҚОЛДАУЫ. EXPO + SUPABASE.",
       },
       "project-2": {
         name: "ЖОБА АТАУЫ",

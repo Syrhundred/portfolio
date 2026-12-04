@@ -5,7 +5,7 @@
 export type ProjectCategory = "apps" | "websites" | "other";
 
 export type ProjectId =
-  | "project-1"
+  | "seruen"
   | "project-2"
   | "project-3"
   | "project-4"
@@ -21,9 +21,15 @@ export type Project = {
   href?: string;
 };
 
-// Placeholder entries — replace with your real projects.
+// Entries after `seruen` are still placeholders.
 export const projects: Project[] = [
-  { id: "project-1", category: "apps", year: "2026" },
+  {
+    id: "seruen",
+    category: "apps",
+    year: "2026",
+    image: "/images/projects/seruen.png",
+    href: "https://apps.apple.com/app/seruen/id6823967561",
+  },
   { id: "project-2", category: "websites", year: "2026" },
   { id: "project-3", category: "apps", year: "2025" },
   { id: "project-4", category: "apps", year: "2025" },

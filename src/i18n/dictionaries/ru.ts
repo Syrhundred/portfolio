@@ -119,10 +119,11 @@ export const ru: Dictionary = {
     },
     screenshot: "СКРИНШОТ",
     items: {
-      "project-1": {
-        name: "НАЗВАНИЕ ПРОЕКТА",
-        type: "ВЕБ-ПРИЛОЖЕНИЕ",
-        description: "КОРОТКОЕ ОПИСАНИЕ В ОДНУ СТРОКУ.",
+      seruen: {
+        name: "SERUEN",
+        type: "iOS-ПРИЛОЖЕНИЕ",
+        description:
+          "ЗАКРЫТЫЙ КРУГ АКТИВНОСТИ: ШАГИ ИЗ APPLE HEALTH, СЕРИИ И ПОДДЕРЖКА ДЛЯ БЛИЗКИХ ЛЮДЕЙ. EXPO + SUPABASE.",
       },
       "project-2": {
         name: "НАЗВАНИЕ ПРОЕКТА",

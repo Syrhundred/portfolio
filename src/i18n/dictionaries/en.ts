@@ -110,10 +110,11 @@ export const en: Dictionary = {
     count: { one: "{count} PROJECT", other: "{count} PROJECTS" },
     screenshot: "SCREENSHOT",
     items: {
-      "project-1": {
-        name: "PROJECT NAME",
-        type: "WEB APP",
-        description: "SHORT ONE-LINE DESCRIPTION OF WHAT IT DOES.",
+      seruen: {
+        name: "SERUEN",
+        type: "iOS APP",
+        description:
+          "A PRIVATE ACTIVITY CIRCLE: STEPS FROM APPLE HEALTH, STREAKS AND CHEERS FOR THE FEW PEOPLE YOU CARE ABOUT. EXPO + SUPABASE.",
       },
       "project-2": {
         name: "PROJECT NAME",
