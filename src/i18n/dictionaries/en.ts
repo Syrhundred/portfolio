@@ -10,6 +10,12 @@ export const en: Dictionary = {
     cv: "CV",
     linkedin: "LINKEDIN",
   },
+  notFound: {
+    title: "Not found — Syrkhan Madiyev",
+    heading: "LOST? THIS PAGE IS NOT ON THE MAP",
+    text: "THERE IS NO PIN FOR THIS ADDRESS. THE WORK IS BACK HOME.",
+    home: "BACK HOME",
+  },
   casePage: {
     role: "ROLE",
     stack: "STACK",

@@ -11,6 +11,12 @@ export const ru: Dictionary = {
     cv: "РЕЗЮМЕ",
     linkedin: "LINKEDIN",
   },
+  notFound: {
+    title: "Страница не найдена — Syrkhan Madiyev",
+    heading: "ЗАБЛУДИЛИСЬ? ЭТОЙ СТРАНИЦЫ НЕТ НА КАРТЕ",
+    text: "ДЛЯ ЭТОГО АДРЕСА НЕТ МЕТКИ. ВСЕ РАБОТЫ — НА ГЛАВНОЙ.",
+    home: "НА ГЛАВНУЮ",
+  },
   casePage: {
     role: "ДОЛЖНОСТЬ",
     stack: "СТЕК",

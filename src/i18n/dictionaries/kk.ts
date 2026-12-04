@@ -11,6 +11,12 @@ export const kk: Dictionary = {
     cv: "ТҮЙІНДЕМЕ",
     linkedin: "LINKEDIN",
   },
+  notFound: {
+    title: "Бет табылмады — Syrkhan Madiyev",
+    heading: "АДАСЫП ҚАЛДЫҢЫЗ БА? БҰЛ БЕТ КАРТАДА ЖОҚ",
+    text: "БҰЛ МЕКЕНЖАЙҒА БЕЛГІ ЖОҚ. БАРЛЫҚ ЖҰМЫСТАР — БАСТЫ БЕТТЕ.",
+    home: "БАСТЫ БЕТКЕ",
+  },
   casePage: {
     role: "ЛАУАЗЫМЫ",
     stack: "СТЕК",

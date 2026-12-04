@@ -21,6 +21,10 @@ export function generateStaticParams() {
 // URL-independent shell worth streaming.
 export const instant = false;
 
+// Unknown slugs wait for the full render, so they 404 from the server instead
+// of streaming a 200 App Shell (see [...missing]/page.tsx).
+export const ensureStatic = "navigation";
+
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {

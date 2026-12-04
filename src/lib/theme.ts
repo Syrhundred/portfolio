@@ -8,6 +8,21 @@ const KEY = "theme";
  */
 export const themeScript = `try{var t=localStorage.getItem("${KEY}");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
+/**
+ * Applies a stored pick if the head script did not run: a page React renders
+ * entirely on the client (the 404) gets its <html> from React, and React does
+ * not execute inline scripts it renders.
+ */
+export function restoreTheme() {
+  if (document.documentElement.dataset.theme) return;
+  try {
+    const t = localStorage.getItem(KEY);
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch {
+    // storage unavailable: follow the system
+  }
+}
+
 /** The theme in effect: an explicit pick, else the system preference. */
 export function currentTheme(): Theme {
   const picked = document.documentElement.dataset.theme;

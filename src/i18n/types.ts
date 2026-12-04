@@ -32,6 +32,13 @@ export type Dictionary = {
     cv: string;
     linkedin: string;
   };
+  /** The 404 page. `title` is the browser tab title. */
+  notFound: {
+    title: string;
+    heading: string;
+    text: string;
+    home: string;
+  };
   casePage: {
     role: string;
     stack: string;
