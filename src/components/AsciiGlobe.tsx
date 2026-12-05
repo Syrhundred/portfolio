@@ -18,6 +18,7 @@ const TICK_MS = 80; // the idle turn steps at this rate, like a terminal redraw
 const AUTO = -(0.6 * Math.PI) / 180 / TICK_MS; // rad/ms: a full turn every ~48 s
 const FRICTION = 0.996; // per ms: a fling fades to the idle turn in ~1 s
 const MAX_FLING = 0.02; // rad/ms
+const WHEE = 0.008; // rad/ms (~1200 px/s on desktop): a fling this hard gets a cheer
 
 /* "Has this visitor spun the globe yet?", kept across visits so the hint
    only teaches once. The server answers "yes": no hint in the HTML, it fades
@@ -55,6 +56,8 @@ export function AsciiGlobe({ hint }: { hint: string }) {
   const dark = useTheme() === "dark";
   const box = useRef<HTMLDivElement>(null);
   const spun = useSyncExternalStore(onSpun, hasSpun, () => true);
+  // Counts hard flings; each new value remounts the cheer to replay it.
+  const [whee, setWhee] = useState(0);
 
   useEffect(() => {
     const el = box.current;
@@ -125,6 +128,7 @@ export function AsciiGlobe({ hint }: { hint: string }) {
         idle === 0 || held
           ? idle
           : Math.max(-MAX_FLING, Math.min(MAX_FLING, velocity));
+      if (Math.abs(velocity) >= WHEE) setWhee((n) => n + 1);
     };
 
     el.addEventListener("pointerdown", down);
@@ -157,6 +161,15 @@ export function AsciiGlobe({ hint }: { hint: string }) {
           {pin}
         </pre>
       </div>
+      {whee > 0 && (
+        <p
+          key={whee}
+          aria-hidden
+          className="font-display pointer-events-none absolute top-[6%] text-[26px] tracking-normal text-pin [text-shadow:0_0_14px_var(--pin)] animate-whee"
+        >
+          WHEEE!
+        </p>
+      )}
       <p
         aria-hidden
         className={`pointer-events-none absolute bottom-[3%] text-[10px] tracking-[0.5px] text-muted transition-opacity ${
