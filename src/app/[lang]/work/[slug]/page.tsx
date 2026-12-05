@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { CaseHero } from "@/components/CaseHero";
+import { CaseKeys } from "@/components/CaseKeys";
 import { Field } from "@/components/Field";
 import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
@@ -52,6 +53,7 @@ export default async function CasePage({
   const item = work[index];
   const text = dict.cases[item.slug];
   const next = work[(index + 1) % work.length];
+  const prev = work[(index - 1 + work.length) % work.length];
 
   return (
     <PageShell>
@@ -60,9 +62,17 @@ export default async function CasePage({
           ← {dict.actions.back}
         </Link>
         <span className="text-muted">
+          {/* Keyboard hint, only where there is a keyboard and mouse. */}
+          <span className="mr-5 hidden pointer-fine:inline">
+            ← → {dict.casePage.otherCases}
+          </span>
           {pad(index + 1)} / {pad(work.length)}
         </span>
       </div>
+      <CaseKeys
+        prev={withLocale(locale, `/work/${prev.slug}`)}
+        next={withLocale(locale, `/work/${next.slug}`)}
+      />
 
       <ViewTransition name={`mark-${item.slug}`} share="morph" default="none">
         <CaseHero slug={item.slug} />

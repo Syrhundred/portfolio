@@ -46,6 +46,8 @@ export type Dictionary = {
     home: string;
   };
   casePage: {
+    /** After "← →": the arrow keys switch case studies. */
+    otherCases: string;
     role: string;
     stack: string;
     highlights: string;

@@ -21,6 +21,7 @@ export const ru: Dictionary = {
     home: "НА ГЛАВНУЮ",
   },
   casePage: {
+    otherCases: "ДРУГИЕ КЕЙСЫ",
     role: "ДОЛЖНОСТЬ",
     stack: "СТЕК",
     highlights: "ЧТО Я ДЕЛАЛ",

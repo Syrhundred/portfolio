@@ -20,6 +20,7 @@ export const en: Dictionary = {
     home: "BACK HOME",
   },
   casePage: {
+    otherCases: "OTHER CASES",
     role: "ROLE",
     stack: "STACK",
     highlights: "WHAT I DID",

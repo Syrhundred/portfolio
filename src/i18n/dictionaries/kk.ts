@@ -21,6 +21,7 @@ export const kk: Dictionary = {
     home: "БАСТЫ БЕТКЕ",
   },
   casePage: {
+    otherCases: "БАСҚА КЕЙСТЕР",
     role: "ЛАУАЗЫМЫ",
     stack: "СТЕК",
     highlights: "АТҚАРҒАН ЖҰМЫСТАР",
