@@ -161,6 +161,13 @@
   &:where(.group:focus-visible *) {
     @slot;
   }
+  /* Touch screens have no hover: a card plays its scene while it is in view
+     (ProjectsGrid sets data-inview). */
+  @media (hover: none) {
+    &:where([data-inview] .group *) {
+      @slot;
+    }
+  }
 }
 
 /* Integer custom properties can be transitioned, and `counter()` prints them —

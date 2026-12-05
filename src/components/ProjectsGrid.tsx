@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project, ProjectCategory } from "@/data/projects";
 import { ProjectCover } from "@/components/ProjectCover";
 import type { Locale } from "@/i18n/config";
@@ -60,18 +60,38 @@ export function ProjectsGrid({
 
       <ul className="grid grid-cols-1 gap-x-5 gap-y-9 min-[440px]:grid-cols-2">
         {visible.map(({ project, number }) => (
-          <li key={project.id}>
+          <InViewItem key={project.id}>
             <ProjectCard
               project={project}
               number={number}
               text={t.items[project.id]}
               screenshot={t.screenshot}
             />
-          </li>
+          </InViewItem>
         ))}
       </ul>
     </section>
   );
+}
+
+/**
+ * On touch screens, marks the card's <li> `data-inview` while it is mostly on screen,
+ * which plays its cover scene (the `card-hover:` variant in globals.css).
+ * Written to the DOM directly: nothing in React depends on it.
+ */
+function InViewItem({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !matchMedia("(hover: none)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => el.toggleAttribute("data-inview", entry.isIntersecting),
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <li ref={ref}>{children}</li>;
 }
 
 function ProjectCard({
