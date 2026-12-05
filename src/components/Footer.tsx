@@ -113,6 +113,7 @@ export async function Footer() {
           placeholder: p.placeholder,
           empty: p.empty,
           hint: p.hint,
+          nudge: p.nudge,
           copied: dict.actions.copied,
         }}
       />

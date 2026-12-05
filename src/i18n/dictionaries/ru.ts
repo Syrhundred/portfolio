@@ -156,6 +156,7 @@ export const ru: Dictionary = {
     },
   },
   palette: {
+    nudge: "НАЖМИТЕ {keys}, ЧТОБЫ ПЕРЕЙТИ КУДА УГОДНО",
     label: "Быстрое меню",
     open: "БЫСТРОЕ МЕНЮ",
     placeholder: "КУДА ПЕРЕЙТИ…",

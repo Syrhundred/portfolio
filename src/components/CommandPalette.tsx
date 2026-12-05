@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { stripLocale, withLocale, type Locale } from "@/i18n/config";
+import { fill } from "@/i18n/format";
 import { setTheme, type Theme } from "@/lib/theme";
 
 /**
@@ -40,8 +41,13 @@ type Text = {
   placeholder: string;
   empty: string;
   hint: string;
+  nudge: string;
   copied: string;
 };
+
+const NUDGE_KEY = "palette-nudged";
+const NUDGE_AFTER_MS = 6000;
+const NUDGE_FOR_MS = 7000;
 
 const noop = () => () => {};
 const shortcut = () =>
@@ -61,6 +67,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState<string | null>(null);
   const keys = useSyncExternalStore(noop, shortcut, () => "⌘K");
+  const [nudge, setNudge] = useState(false);
 
   const results = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -73,6 +80,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
   const current = Math.min(active, results.length - 1);
 
   function show() {
+    setNudge(false);
     setQuery("");
     setActive(0);
     setCopied(null);
@@ -90,6 +98,30 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Once per visitor, on devices with a keyboard and mouse: a few seconds in,
+  // a small toast mentions the shortcut, then goes away on its own.
+  useEffect(() => {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    try {
+      if (localStorage.getItem(NUDGE_KEY)) return;
+    } catch {
+      return;
+    }
+    let hideId: ReturnType<typeof setTimeout> | undefined;
+    const showId = setTimeout(() => {
+      if (dialog.current?.open) return;
+      try {
+        localStorage.setItem(NUDGE_KEY, "1");
+      } catch {}
+      setNudge(true);
+      hideId = setTimeout(() => setNudge(false), NUDGE_FOR_MS);
+    }, NUDGE_AFTER_MS);
+    return () => {
+      clearTimeout(showId);
+      clearTimeout(hideId);
+    };
   }, []);
 
   // Keep the highlighted row in view while moving with the arrow keys.
@@ -147,6 +179,18 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
         className="cursor-pointer transition-colors hover:text-ink"
       >
         {text.open} <kbd className="font-[inherit]">{keys}</kbd>
+      </button>
+
+      <button
+        type="button"
+        onClick={show}
+        aria-hidden={!nudge}
+        tabIndex={nudge ? 0 : -1}
+        className={`fixed bottom-6 left-1/2 z-10 -translate-x-1/2 cursor-pointer border border-ink bg-paper px-3.5 py-2.5 text-[11px] tracking-[0.5px] whitespace-nowrap text-ink shadow-[0_6px_20px_-8px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-300 ${
+          nudge ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+        }`}
+      >
+        {fill(text.nudge, { keys })}
       </button>
 
       <dialog

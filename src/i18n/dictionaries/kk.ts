@@ -152,6 +152,7 @@ export const kk: Dictionary = {
     },
   },
   palette: {
+    nudge: "КЕЗ КЕЛГЕН ЖЕРГЕ ӨТУ ҮШІН {keys} БАСЫҢЫЗ",
     label: "Жылдам мәзір",
     open: "ЖЫЛДАМ МӘЗІР",
     placeholder: "ҚАЙДА ӨТУ…",

@@ -147,6 +147,7 @@ export const en: Dictionary = {
     },
   },
   palette: {
+    nudge: "PRESS {keys} TO JUMP ANYWHERE",
     label: "Quick menu",
     open: "QUICK MENU",
     placeholder: "JUMP TO…",

@@ -71,6 +71,8 @@ export type Dictionary = {
   };
   /** The ⌘K command palette. `label` names the dialog for screen readers. */
   palette: {
+    /** One-time hint on desktop; "{keys}" becomes ⌘K or CTRL K. */
+    nudge: string;
     label: string;
     open: string;
     placeholder: string;
