@@ -10,7 +10,8 @@ export const kk: Dictionary = {
     back: "АРТҚА",
     cv: "ТҮЙІНДЕМЕ",
     linkedin: "LINKEDIN",
-    copyEmail: "Поштаны көшіру",
+    copyEmail: "КӨШІРУ ҮШІН БАСЫҢЫЗ",
+    spinGlobe: "← МЕНІ АЙНАЛДЫР →",
     copied: "КӨШІРІЛДІ",
   },
   notFound: {

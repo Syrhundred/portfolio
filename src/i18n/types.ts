@@ -31,8 +31,10 @@ export type Dictionary = {
     back: string;
     cv: string;
     linkedin: string;
-    /** Tooltip on the email link, which copies the address. */
+    /** Shown on hover over the email link, which copies the address. */
     copyEmail: string;
+    /** Under the header globe until the visitor first drags it. */
+    spinGlobe: string;
     /** Shown in place of the email for a moment after copying. */
     copied: string;
   };

@@ -16,7 +16,7 @@ export default async function NotFound() {
   return (
     <PageShell>
       <title>{dict.notFound.title}</title>
-      <AsciiGlobe />
+      <AsciiGlobe hint={dict.actions.spinGlobe} />
       <div className="flex flex-col items-center gap-3 pt-7 pb-9 text-center">
         <p className="font-display text-[40px] leading-none tracking-normal">404</p>
         <h1 className="pt-2">{dict.notFound.heading}</h1>

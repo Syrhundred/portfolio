@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { HOME } from "@/data/earth";
 import { frame, HOME_LON } from "@/lib/globe";
 import { useTheme } from "@/lib/useTheme";
@@ -19,13 +19,42 @@ const AUTO = -(0.6 * Math.PI) / 180 / TICK_MS; // rad/ms: a full turn every ~48 
 const FRICTION = 0.996; // per ms: a fling fades to the idle turn in ~1 s
 const MAX_FLING = 0.02; // rad/ms
 
+/* "Has this visitor spun the globe yet?", kept across visits so the hint
+   only teaches once. The server answers "yes": no hint in the HTML, it fades
+   in after hydration for first-timers. */
+const SPUN_KEY = "globe-spun";
+const SPUN_EVENT = "globespun";
+function onSpun(cb: () => void) {
+  window.addEventListener(SPUN_EVENT, cb);
+  return () => window.removeEventListener(SPUN_EVENT, cb);
+}
+let spunNow = false; // covers browsers where storage is unavailable
+function hasSpun() {
+  if (spunNow) return true;
+  try {
+    return localStorage.getItem(SPUN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function markSpun() {
+  spunNow = true;
+  try {
+    localStorage.setItem(SPUN_KEY, "1");
+  } catch {
+    // storage unavailable: the hint stays hidden until the next page load
+  }
+  window.dispatchEvent(new Event(SPUN_EVENT));
+}
+
 const layer =
   "col-start-1 row-start-1 m-0 font-[inherit] text-[1.16cqw] leading-[1.276cqw] whitespace-pre";
 
-export function AsciiGlobe() {
+export function AsciiGlobe({ hint }: { hint: string }) {
   const [center, setCenter] = useState(HOME_LON);
   const dark = useTheme() === "dark";
   const box = useRef<HTMLDivElement>(null);
+  const spun = useSyncExternalStore(onSpun, hasSpun, () => true);
 
   useEffect(() => {
     const el = box.current;
@@ -40,6 +69,7 @@ export function AsciiGlobe() {
     let prev = 0;
     let drawn = 0;
     let raf = 0;
+    let travel = 0; // px dragged; a real spin, not a click, retires the hint
 
     const tick = (now: number) => {
       const dt = Math.min(now - prev, 64);
@@ -81,6 +111,8 @@ export function AsciiGlobe() {
       const dt = Math.max(e.timeStamp - lastT, 1);
       angle += d;
       velocity = 0.7 * (d / dt) + 0.3 * velocity;
+      travel += Math.abs(e.clientX - lastX);
+      if (travel > 12 && !hasSpun()) markSpun();
       lastX = e.clientX;
       lastT = e.timeStamp;
     };
@@ -125,6 +157,14 @@ export function AsciiGlobe() {
           {pin}
         </pre>
       </div>
+      <p
+        aria-hidden
+        className={`pointer-events-none absolute bottom-[3%] text-[10px] tracking-[0.5px] text-muted transition-opacity ${
+          spun ? "opacity-0 duration-300" : "opacity-100 delay-1000 duration-700"
+        }`}
+      >
+        <span className="inline-block motion-safe:animate-nudge">{hint}</span>
+      </p>
     </div>
   );
 }

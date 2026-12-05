@@ -10,7 +10,8 @@ export const ru: Dictionary = {
     back: "НАЗАД",
     cv: "РЕЗЮМЕ",
     linkedin: "LINKEDIN",
-    copyEmail: "Скопировать почту",
+    copyEmail: "НАЖМИТЕ, ЧТОБЫ СКОПИРОВАТЬ",
+    spinGlobe: "← ПОКРУТИ МЕНЯ →",
     copied: "СКОПИРОВАНО",
   },
   notFound: {

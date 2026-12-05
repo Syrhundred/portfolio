@@ -9,7 +9,8 @@ export const en: Dictionary = {
     back: "BACK",
     cv: "CV",
     linkedin: "LINKEDIN",
-    copyEmail: "Copy email",
+    copyEmail: "CLICK TO COPY",
+    spinGlobe: "← SPIN ME →",
     copied: "COPIED",
   },
   notFound: {

@@ -6,7 +6,7 @@ export async function ProfileHeader() {
 
   return (
     <header className="flex w-full flex-col items-center">
-      <AsciiGlobe />
+      <AsciiGlobe hint={dict.actions.spinGlobe} />
       <div className="flex flex-col items-center gap-2 pt-7 pb-8 text-center">
         <h1 className="flex items-center gap-2">
           {/* Frame 0 faces Kazakhstan, so reduced-motion users see home. */}
