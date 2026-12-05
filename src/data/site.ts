@@ -3,6 +3,8 @@ export const site = {
   role: "FRONTEND DEVELOPER",
   /** Production origin — metadataBase, sitemap, robots, JSON-LD. */
   url: "https://syrkhanmadiyev.vercel.app",
+  /** First job (Mindwave, Aug 2024): "N+ years of experience" counts from here. */
+  careerStart: "2024-08-01",
   email: "madiev.inc@gmail.com",
   phone: "+7 771 509 3213",
   linkedin: "https://www.linkedin.com/in/syrkhan-madiyev-5b7a11291/",

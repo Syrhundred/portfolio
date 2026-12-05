@@ -7,6 +7,8 @@ import { ProfileHeader } from "@/components/ProfileHeader";
 import { Tabs } from "@/components/Tabs";
 import { phoneHref, site } from "@/data/site";
 import { getI18n } from "@/i18n/dictionary";
+import { fill, plural } from "@/i18n/format";
+import { yearsOfExperience } from "@/lib/experience";
 import { alternates } from "@/lib/seo";
 import { Rich } from "@/components/Rich";
 import { StackField } from "@/components/StackField";
@@ -17,7 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const { dict } = await getI18n();
+  const { locale, dict } = await getI18n();
+  const experience = plural(locale, dict.about.experience, await yearsOfExperience());
 
   return (
     <PageShell>
@@ -25,7 +28,7 @@ export default async function AboutPage() {
       <Tabs active="about" />
       <div className="flex w-full max-w-[500px] flex-col gap-9 px-5 pt-7">
         <p className="leading-[1.7] text-soft">
-          <Rich text={dict.about.intro} />
+          <Rich text={fill(dict.about.intro, { experience })} />
         </p>
         {dict.about.fields.map((field) => (
           field.stack ? (

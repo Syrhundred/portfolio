@@ -56,6 +56,9 @@ export type Dictionary = {
   cases: Record<CaseSlug, CaseText>;
   about: {
     /** `*PHRASE*` marks key phrases (rendered by `Rich`). */
+    /** Years since the first job, e.g. "2+ YEARS"; `{count}` is substituted. */
+    experience: PluralForms;
+    /** "{experience}" is substituted, then `*…*` is highlighted. */
     intro: string;
     /**
      * `stack: true` renders the single line as tech chips (`StackField`);

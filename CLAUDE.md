@@ -48,7 +48,10 @@ prerendered at build time.
   filling `cases[slug]` in all three dictionaries.
 - `projects.ts` — `Project[]` keyed by a closed `ProjectId` union, with `category`, `year`,
   `image`, `href`. Entries are currently placeholders.
-- `site.ts` — email, phone, LinkedIn, CV path. Not translated. Exports a derived `phoneHref`.
+- `site.ts` — email, phone, LinkedIn, GitHub, CV path, `careerStart`. Not translated. Exports a
+  derived `phoneHref`. The About intro's "N+ years" is computed from `careerStart` in
+  `src/lib/experience.ts` (a `"use cache"` function, refreshed daily — Cache Components forbids
+  reading the clock in a plain prerender).
 
 ### Routes
 
@@ -65,9 +68,8 @@ key rather than reading the pathname.
 `ProjectsGrid` (filter state), `LocaleSwitcher` (`usePathname`), `Marker` (an IntersectionObserver
 that draws the highlighter on `*key phrases*` once in view), `AsciiGlobe` (the spinning header
 globe; its first frame renders on the server), `ThemeToggle`, `CopyEmail` (the email link copies
-itself) and `CommandPalette` (⌘K; its items are built as plain data in `Footer`) are the **only**
-`"use client"`
-components. Keep everything else a Server Component.
+itself), `CommandPalette` (⌘K; its items are built as plain data in `Footer`) and `CaseKeys`
+(← → between case studies) are the **only** `"use client"` components. Keep everything else a Server Component.
 
 Dark mode follows `prefers-color-scheme` until the visitor picks LIGHT/DARK in the footer; the pick
 is stored in `localStorage` and set as `data-theme` on `<html>` by an inline script in the layout
