@@ -165,7 +165,7 @@ export function AsciiGlobe({ hint }: { hint: string }) {
         <p
           key={whee}
           aria-hidden
-          className="font-display pointer-events-none absolute top-[6%] text-[26px] tracking-normal text-pin [text-shadow:0_0_14px_var(--pin)] animate-whee"
+          className="font-display pointer-events-none absolute top-[8%] text-[15px] tracking-normal text-pin [text-shadow:0_0_8px_var(--pin)] animate-whee"
         >
           WHEEE!
         </p>
