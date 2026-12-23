@@ -4,7 +4,7 @@ import { EARTH_MASK, HOME } from "@/data/earth";
  * The Earth as text: IBM Plex Mono characters on a COLS×ROWS grid, with
  * Almaty pinned. Every cell's position on the sphere is computed once; a frame
  * only shifts the longitude and looks the cell up in a 128×64 land mask.
- * Shared by the header globe (`AsciiGlobe`) and the Open Graph images.
+ * Shared by the stage fallback (`AsciiGlobe`), the 3D computer and the Open Graph images.
  */
 
 export const COLS = 80;
@@ -29,7 +29,7 @@ const mask = (() => {
 
 type Cell = { i: number; lat: number; lon: number; light: number; rim: boolean };
 
-const cells: Cell[] = (() => {
+function project(COLS: number, ROWS: number): Cell[] {
   const half = Math.min(COLS * CELL_W, ROWS * CELL_H) / 2;
   const radius = half * 0.97;
   const [lx, ly, lz] = normalize(-0.5, -0.55, 0.67);
@@ -54,7 +54,7 @@ const cells: Cell[] = (() => {
     }
   }
   return list;
-})();
+}
 
 function normalize(x: number, y: number, z: number) {
   const n = Math.hypot(x, y, z);
@@ -65,48 +65,56 @@ const rad = (deg: number) => (deg * Math.PI) / 180;
 export const HOME_LON = rad(HOME.lon);
 
 /**
- * Two layers (land in ink, sea in grey) plus the pin, as fixed-size text.
+ * A globe drawn on a `COLS`×`ROWS` grid. Returns its `frame()`:
+ * two layers (land in ink, sea in grey) plus the pin, as fixed-size text.
  * `dark` flips the shading: on a dark page the dense characters read as light.
  */
-export function frame(center: number, dark = false) {
-  const blank = (" ".repeat(COLS) + "\n").repeat(ROWS).split("");
-  const land = blank.slice();
-  const sea = blank.slice();
-  for (const { i, lat, lon, rim, ...cell } of cells) {
-    const light = dark ? 1 - cell.light : cell.light;
-    const u = ((((lon + center) / (2 * Math.PI) + 0.5) % 1) + 1) % 1;
-    const v = 0.5 - lat / Math.PI;
-    const mx = Math.min(EARTH_MASK.width - 1, Math.floor(u * EARTH_MASK.width));
-    const my = Math.min(EARTH_MASK.height - 1, Math.floor(v * EARTH_MASK.height));
-    if (mask[my * EARTH_MASK.width + mx]) {
-      land[i] = LAND[Math.round(light * (LAND.length - 1))];
-    } else {
-      sea[i] = rim ? ":" : SEA[Math.round(light * (SEA.length - 1))];
-    }
-  }
+export function makeGlobe(COLS: number, ROWS: number) {
+  const cells = project(COLS, ROWS);
 
-  const pin = blank.slice();
-  const lat = rad(HOME.lat);
-  const lon = HOME_LON - center;
-  const x = Math.cos(lat) * Math.sin(lon);
-  const y = Math.sin(lat);
-  const z = Math.cos(lat) * Math.cos(lon);
-  // undo the tilt to get screen coordinates
-  const sy = -(y * Math.cos(TILT) - z * Math.sin(TILT));
-  const sz = y * Math.sin(TILT) + z * Math.cos(TILT);
-  if (sz > 0.15) {
-    const half = Math.min(COLS * CELL_W, ROWS * CELL_H) / 2;
-    const radius = half * 0.97;
-    const c = Math.floor((x * radius + (COLS * CELL_W) / 2) / CELL_W);
-    const r = Math.floor((sy * radius + (ROWS * CELL_H) / 2) / CELL_H);
-    const i = r * (COLS + 1) + c;
-    if (c >= 1 && c < COLS - 1 && r >= 0 && r < ROWS) {
-      for (const [k, ch] of [[i - 1, "("], [i, "●"], [i + 1, ")"]] as const) {
-        pin[k] = ch;
-        land[k] = " ";
-        sea[k] = " ";
+  return function frame(center: number, dark = false) {
+    const blank = (" ".repeat(COLS) + "\n").repeat(ROWS).split("");
+    const land = blank.slice();
+    const sea = blank.slice();
+    for (const { i, lat, lon, rim, ...cell } of cells) {
+      const light = dark ? 1 - cell.light : cell.light;
+      const u = ((((lon + center) / (2 * Math.PI) + 0.5) % 1) + 1) % 1;
+      const v = 0.5 - lat / Math.PI;
+      const mx = Math.min(EARTH_MASK.width - 1, Math.floor(u * EARTH_MASK.width));
+      const my = Math.min(EARTH_MASK.height - 1, Math.floor(v * EARTH_MASK.height));
+      if (mask[my * EARTH_MASK.width + mx]) {
+        land[i] = LAND[Math.round(light * (LAND.length - 1))];
+      } else {
+        sea[i] = rim ? ":" : SEA[Math.round(light * (SEA.length - 1))];
       }
     }
+
+    const pin = blank.slice();
+    const lat = rad(HOME.lat);
+    const lon = HOME_LON - center;
+    const x = Math.cos(lat) * Math.sin(lon);
+    const y = Math.sin(lat);
+    const z = Math.cos(lat) * Math.cos(lon);
+    // undo the tilt to get screen coordinates
+    const sy = -(y * Math.cos(TILT) - z * Math.sin(TILT));
+    const sz = y * Math.sin(TILT) + z * Math.cos(TILT);
+    if (sz > 0.15) {
+      const half = Math.min(COLS * CELL_W, ROWS * CELL_H) / 2;
+      const radius = half * 0.97;
+      const c = Math.floor((x * radius + (COLS * CELL_W) / 2) / CELL_W);
+      const r = Math.floor((sy * radius + (ROWS * CELL_H) / 2) / CELL_H);
+      const i = r * (COLS + 1) + c;
+      if (c >= 1 && c < COLS - 1 && r >= 0 && r < ROWS) {
+        for (const [k, ch] of [[i - 1, "("], [i, "●"], [i + 1, ")"]] as const) {
+          pin[k] = ch;
+          land[k] = " ";
+          sea[k] = " ";
+        }
+      }
+    }
+    return { land: land.join(""), sea: sea.join(""), pin: pin.join("") };
   }
-  return { land: land.join(""), sea: sea.join(""), pin: pin.join("") };
 }
+
+/** The full-size globe of `AsciiGlobe` and the Open Graph images. */
+export const frame = makeGlobe(COLS, ROWS);

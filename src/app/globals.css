@@ -3,17 +3,17 @@
 :root {
   color-scheme: light;
   --ink: #111111;
-  /* 4.7:1 on white: secondary text still passes WCAG AA. */
-  --muted: #737373;
+  /* 4.9:1 on paper: secondary text still passes WCAG AA. */
+  --muted: #6b6962;
   /* Decorative only (globe sea, empty covers): too light for text. */
   --tab-off: #bdbdbd;
-  --line: #c8c8c8;
-  --rule: #eeeeee;
-  --thumb: #f2f2f2;
-  --thumb-line: #e4e4e4;
-  --paper: #ffffff;
-  /* Body copy next to highlighted phrases; 5.0:1 on white. */
-  --soft: #6b6b6b;
+  --line: #cfcbc0;
+  --rule: #e6e3db;
+  --thumb: #e9e6de;
+  --thumb-line: #d3cfc4;
+  --paper: #f5f3ee;
+  /* Body copy next to highlighted phrases; 6.6:1 on paper. */
+  --soft: #56544e;
   /* Highlighter stroke behind *key phrases* (src/components/Rich.tsx). */
   --marker: #e6f86b;
   /* Text on the marker stays dark in both themes. */
@@ -52,7 +52,7 @@
     --rule: #262626;
     --thumb: #1a1a1a;
     --thumb-line: #2c2c2c;
-    --paper: #0f0f0f;
+    --paper: #141416;
     --soft: #a6a6a6;
     --marker-h: 100%;
     color-scheme: dark;
@@ -67,13 +67,19 @@
   --rule: #262626;
   --thumb: #1a1a1a;
   --thumb-line: #2c2c2c;
-  --paper: #0f0f0f;
+  --paper: #141416;
   --soft: #a6a6a6;
   --marker-h: 100%;
   color-scheme: dark;
 }
 
 @theme inline {
+  /* Sans for reading, mono for labels, Unbounded for headlines. */
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-display: var(--font-unbounded), "Unbounded", sans-serif;
+  --font-display--font-weight: 800;
+
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-tab-off: var(--tab-off);
@@ -103,33 +109,27 @@
 }
 
 @layer base {
-  html,
-  body {
-    height: 100%;
-  }
-
   body {
     background: var(--paper);
     color: var(--ink);
   }
-
-  .font-primary {
-    font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
-  }
-
-  .font-display {
-    font-family: var(--font-unbounded), "Unbounded", sans-serif;
-  }
 }
 
-/* Spinning globe next to the name: 60 pre-rendered frames in one sprite
-   (public/images/globe.webp, 48px each), shown at 16px and stepped through. */
+/* Small motions of the 3D stage and its globe fallback. */
 @theme {
-  --animate-globe: globe 12s steps(60) infinite;
   /* The globe's "← SPIN ME →" hint sways sideways, like the drag it asks for. */
   --animate-nudge: nudge 2.4s ease-in-out infinite;
   /* Easter egg: a hard fling of the globe pops a WHEEE! that floats away. */
   --animate-whee: whee 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+
+  /* The 3D desk fades in where the ASCII globe was. */
+  --animate-appear: appear 0.5s ease-out both;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
 
   @keyframes whee {
     0% {
@@ -167,12 +167,6 @@
       translate: 4px;
     }
   }
-
-  @keyframes globe {
-    to {
-      background-position-x: -960px;
-    }
-  }
 }
 
 /* Project cover animations (src/components/ProjectCover.tsx).
@@ -188,7 +182,7 @@
     @slot;
   }
   /* Touch screens have no hover: a card plays its scene while it is in view
-     (ProjectsGrid sets data-inview). */
+     (StationSection sets data-inview). */
   @media (hover: none) {
     &:where([data-inview] .group *) {
       @slot;
@@ -274,8 +268,8 @@
 }
 
 /* View transitions. Route changes crossfade the page (the browser's default
-   for the root); the company mark and name in the work list morph into the
-   case page's hero and title (`share="morph"` on their <ViewTransition>). */
+   for the root); the company name in the work list morphs into the case page's
+   title (`share="morph"` on their <ViewTransition>). */
 ::view-transition-group(.morph) {
   animation-duration: 450ms;
   animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
@@ -284,12 +278,21 @@
   animation-name: via-blur;
   overflow: clip;
 }
-/* The square logo tile and the wide hero differ in shape: crop each snapshot
-   to the box instead of stretching it. */
 ::view-transition-old(.morph),
 ::view-transition-new(.morph) {
   height: 100%;
   object-fit: cover;
+}
+/* The 3D stage animates itself: keep it live instead of a fading snapshot. */
+::view-transition-group(stage) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-old(stage) {
+  display: none;
+}
+::view-transition-new(stage) {
+  animation: none;
 }
 @keyframes via-blur {
   30% {

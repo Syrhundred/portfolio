@@ -1,7 +1,7 @@
 /**
  * Structure only — every translatable string lives in `src/i18n/dictionaries`,
  * keyed by `slug`. Adding a case study means extending `CaseSlug`, adding the
- * entry here, adding a `case` branch in `CaseHero`, and filling `cases[slug]`
+ * entry here, giving it an object in `src/lib/desk`, and filling `cases[slug]`
  * in all three dictionaries (TypeScript flags each gap).
  */
 export type CaseSlug = "globerce-capital" | "jaryq-lab" | "mindwave";
@@ -16,15 +16,15 @@ export const work: CaseStudy[] = [
   {
     slug: "globerce-capital",
     stack:
-      "*TAURI (RUST)*, *REACT 18*, *TYPESCRIPT*, RTK QUERY, TANSTACK ROUTER, REACT HOOK FORM, VALIBOT",
+      "*Tauri (Rust)*, *React 18*, *TypeScript*, RTK Query, TanStack Router, React Hook Form, Valibot",
   },
   {
     slug: "jaryq-lab",
     stack:
-      "*NEXT.JS*, *REACT*, ZUSTAND, PINIA, REDUX SAGA, TANSTACK QUERY, RTK QUERY, STORYBOOK, CHROMATIC",
+      "*Next.js*, *React*, Zustand, Pinia, Redux Saga, TanStack Query, RTK Query, Storybook, Chromatic",
   },
   {
     slug: "mindwave",
-    stack: "*NUXT.JS*, *TYPESCRIPT*, TAILWINDCSS, SCSS, ANT DESIGN",
+    stack: "*Nuxt.js*, *TypeScript*, Tailwind CSS, SCSS, Ant Design",
   },
 ];

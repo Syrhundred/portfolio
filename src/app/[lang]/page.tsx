@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { CompanyMark } from "@/components/CompanyMark";
-import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
-import { ProfileHeader } from "@/components/ProfileHeader";
-import { Tabs } from "@/components/Tabs";
+import { Rich } from "@/components/Rich";
+import { StationLink } from "@/components/StationMark";
 import { work } from "@/data/work";
 import { withLocale } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
+import { fill, plural } from "@/i18n/format";
+import { yearsOfExperience } from "@/lib/experience";
 import { alternates, jsonLd, personJsonLd } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,39 +18,55 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function WorkPage() {
   const { locale, dict } = await getI18n();
+  const experience = plural(locale, dict.about.experience, await yearsOfExperience());
 
   return (
-    <PageShell>
+    <PageShell station="home" active="work">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }}
       />
-      <ProfileHeader />
-      <Tabs active="work" />
-      <ul className="flex w-full max-w-[500px] flex-col gap-9 px-5 pt-6">
+      <header className="flex flex-col gap-5">
+        <h1 className="font-display text-[clamp(34px,4.3vw,68px)] leading-[1.02] tracking-[-0.03em]">
+          {dict.name}
+        </h1>
+        <p className="font-mono text-[13px]">{dict.role}</p>
+        <p className="max-w-[54ch] pt-2 text-[17px] leading-[1.65] text-soft">
+          <Rich text={fill(dict.about.intro, { experience })} />
+        </p>
+      </header>
+
+      <h2 className="pt-16 pb-4 font-mono text-[12px] tracking-[0.5px] text-muted">
+        {dict.nav.work}
+      </h2>
+      <ul>
         {work.map(({ slug }) => {
           const item = dict.cases[slug];
           return (
-            <li key={slug} className="flex items-center justify-between gap-4">
-              <div className="flex items-start gap-4">
-                {/* Morphs into the case page's hero and title (see globals.css). */}
-                <ViewTransition name={`mark-${slug}`} share="morph" default="none">
-                  <CompanyMark slug={slug} />
-                </ViewTransition>
-                <div className="flex flex-col gap-[5px]">
+            <li key={slug} className="border-t border-line last:border-b">
+              <StationLink
+                to={slug}
+                href={withLocale(locale, `/work/${slug}`)}
+                className="group flex items-center gap-4 py-5"
+              >
+                <CompanyMark slug={slug} />
+                <span className="flex min-w-0 flex-1 flex-col gap-1">
+                  {/* Grows into the case page's title (see globals.css). */}
                   <ViewTransition name={`company-${slug}`} share="morph" default="none">
-                    <h2>{item.company}</h2>
+                    <span className="w-fit font-display text-[18px] leading-tight tracking-[-0.01em]">
+                      {item.company}
+                    </span>
                   </ViewTransition>
-                  <p className="text-[11px] tracking-[0.5px] text-muted">
-                    {item.companyAbout}
-                  </p>
-                  <p>{item.summary}</p>
-                  <p>{item.dates}</p>
-                </div>
-              </div>
-              <OutlineButton href={withLocale(locale, `/work/${slug}`)}>
-                {dict.actions.view}
-              </OutlineButton>
+                  <span className="text-[15px] text-soft">{item.project}</span>
+                  <span className="font-mono text-[11px] text-muted">{item.dates}</span>
+                </span>
+                <span
+                  aria-hidden
+                  className="text-[20px] transition-transform duration-200 group-hover:translate-x-1.5"
+                >
+                  →
+                </span>
+              </StationLink>
             </li>
           );
         })}

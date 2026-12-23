@@ -80,7 +80,7 @@ export async function Footer() {
   const [before, after] = dict.footer.inquiries.split("{email}");
 
   return (
-    <footer className="flex flex-col items-center gap-2 text-center text-[9px] leading-[1.33] tracking-[0.4px] text-muted">
+    <footer className="flex max-w-[640px] flex-col items-start gap-2.5 border-t border-line pt-6 font-mono text-[11px] leading-[1.5] tracking-[0.3px] text-muted">
       <p>
         {before}
         <CopyEmail
@@ -91,7 +91,7 @@ export async function Footer() {
         />
         {after}
       </p>
-      <p className="whitespace-pre">
+      <p className="whitespace-pre-wrap">
         <a href={site.linkedin} target="_blank" rel="noreferrer" className={link}>
           {dict.actions.linkedin}
         </a>

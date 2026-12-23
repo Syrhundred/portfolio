@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { CaseHero } from "@/components/CaseHero";
 import { CaseKeys } from "@/components/CaseKeys";
 import { Field } from "@/components/Field";
-import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
 import { Rich } from "@/components/Rich";
 import { StackField } from "@/components/StackField";
+import { StationLink } from "@/components/StationMark";
 import { work } from "@/data/work";
 import { withLocale } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
@@ -56,8 +55,8 @@ export default async function CasePage({
   const prev = work[(index - 1 + work.length) % work.length];
 
   return (
-    <PageShell>
-      <div className="flex w-full max-w-[520px] justify-between pb-6">
+    <PageShell station={item.slug}>
+      <div className="flex justify-between gap-4 pb-8 font-mono text-[12px] tracking-[0.5px]">
         <Link href={withLocale(locale, "/")} className="hover:underline">
           ← {dict.actions.back}
         </Link>
@@ -74,50 +73,65 @@ export default async function CasePage({
         next={withLocale(locale, `/work/${next.slug}`)}
       />
 
-      <ViewTransition name={`mark-${item.slug}`} share="morph" default="none">
-        <CaseHero slug={item.slug} />
-      </ViewTransition>
-
-      <div className="flex flex-col items-center gap-2 pt-7 pb-8 text-center">
+      <header className="flex flex-col gap-4">
         <ViewTransition name={`company-${item.slug}`} share="morph" default="none">
-          <h1>{text.company}</h1>
+          <h1 className="w-fit font-display text-[clamp(32px,4vw,64px)] leading-[1.03] tracking-[-0.03em]">
+            {text.company}
+          </h1>
         </ViewTransition>
-        <p className="text-[11px] tracking-[0.5px] text-muted">
+        <p className="text-[19px] leading-snug">{text.project}</p>
+        <p className="font-mono text-[12px] leading-relaxed text-muted">
           {text.companyAbout}
+          <br />
+          {text.dates}
         </p>
-        <p>{text.project}</p>
-        <p className="text-muted">{text.dates}</p>
-      </div>
+      </header>
 
-      <hr className="h-0.5 w-full max-w-[520px] border-0 bg-ink" />
-
-      <article className="flex w-full max-w-[500px] flex-col gap-9 px-5 pt-7">
-        <Field label={dict.casePage.role} lines={[text.role]} />
-        <StackField label={dict.casePage.stack} stack={item.stack} />
-
-        <div className="flex flex-col gap-2.5">
-          <h2 className="text-muted">{dict.casePage.highlights}</h2>
-          <ul className="flex flex-col gap-2.5">
-            {text.highlights.map((line) => (
-              <li key={line} className="flex gap-3 leading-[1.7] text-soft">
-                <span aria-hidden>—</span>
+      <article className="flex flex-col gap-14 pt-14">
+        <div className="flex flex-col gap-7">
+          <h2 className="font-mono text-[12px] tracking-[0.5px] text-muted">
+            {dict.casePage.highlights}
+          </h2>
+          {/* Roomy on purpose: scrolling through these drives the 3D object. */}
+          <ol className="flex flex-col">
+            {text.highlights.map((line, i) => (
+              <li
+                key={line}
+                className="flex gap-5 border-t border-line py-8 text-[18px] leading-[1.6] text-soft"
+              >
+                <span aria-hidden className="pt-1 font-mono text-[12px] text-muted">
+                  {pad(i + 1)}
+                </span>
                 <span>
                   <Rich text={line} />
                 </span>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
+        <Field label={dict.casePage.role} lines={[text.role]} />
+        <StackField label={dict.casePage.stack} stack={item.stack} />
 
-        <div className="flex items-center justify-between gap-4 border-t border-rule pt-6">
-          <div className="flex flex-col gap-[5px]">
-            <span className="text-muted">{dict.casePage.nextProject}</span>
-            <span>{dict.cases[next.slug].company}</span>
-          </div>
-          <OutlineButton href={withLocale(locale, `/work/${next.slug}`)}>
-            {dict.actions.view}
-          </OutlineButton>
-        </div>
+        <StationLink
+          to={next.slug}
+          href={withLocale(locale, `/work/${next.slug}`)}
+          className="group flex items-end justify-between gap-4 border-t-2 border-ink pt-6"
+        >
+          <span className="flex flex-col gap-2">
+            <span className="font-mono text-[12px] tracking-[0.5px] text-muted">
+              {dict.casePage.nextProject}
+            </span>
+            <span className="font-display text-[clamp(22px,2.4vw,34px)] leading-tight tracking-[-0.02em]">
+              {dict.cases[next.slug].company}
+            </span>
+          </span>
+          <span
+            aria-hidden
+            className="text-[28px] transition-transform duration-200 group-hover:translate-x-1.5"
+          >
+            →
+          </span>
+        </StationLink>
       </article>
     </PageShell>
   );

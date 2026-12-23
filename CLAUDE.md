@@ -34,7 +34,7 @@ This project is on **Next.js 16.4 / React 19.3**, which differs from older App R
 ## Architecture
 
 A single-person portfolio site in three languages. Everything is statically rendered from in-repo
-data — no CMS, no API routes, no database, no client-side data fetching. All 28 routes are
+data — no CMS, no API routes, no database, no client-side data fetching. All pages are
 prerendered at build time.
 
 ### Content vs. structure
@@ -43,11 +43,11 @@ prerendered at build time.
 `src/i18n/dictionaries/`. The two are joined by a key:
 
 - `work.ts` — `CaseStudy[]` with a `slug` (closed union `CaseSlug`) and `stack` (tech names, same
-  in every locale). Adding a case study means extending `CaseSlug`, adding the entry, adding a
-  `case` branch in `CaseHero` (its switch has no `default`, so TypeScript flags the gap), and
-  filling `cases[slug]` in all three dictionaries.
+  in every locale). Adding a case study means extending `CaseSlug`, adding the entry, giving it an
+  object on the 3D desk (`src/lib/desk/stations.ts` and a builder in `scene.ts`), a `CompanyMark`,
+  and filling `cases[slug]` in all three dictionaries. TypeScript flags every gap.
 - `projects.ts` — `Project[]` keyed by a closed `ProjectId` union, with `category`, `year`,
-  `image`, `href`. Entries are currently placeholders.
+  `image`, `href`. Each project also has its own desk object.
 - `site.ts` — email, phone, LinkedIn, GitHub, CV path, `careerStart`. Not translated. Exports a
   derived `phoneHref`. The About intro's "N+ years" is computed from `careerStart` in
   `src/lib/experience.ts` (a `"use cache"` function, refreshed daily — Cache Components forbids
@@ -61,15 +61,27 @@ entry's index in the `work` array. `globals.css` and `favicon.ico` stay at `src/
 
 ### Composition
 
-Every page is `<PageShell>` (main + spacer + `<Footer>`) wrapping `<ProfileHeader />` and
-`<Tabs active="…" />`. `Tabs` owns the nav list and its `TabKey` union; each page passes its own
-key rather than reading the pathname.
+The layout renders `<Stage>` (the 3D desk: right half on `lg`, sticky on top below that) next to
+the page. Every page is `<PageShell station="…" active="…">` (nav + content + `<Footer>`). `station`
+names the desk object for that page; `active` marks the nav item, so nothing reads the pathname.
 
-`ProjectsGrid` (filter state), `LocaleSwitcher` (`usePathname`), `Marker` (an IntersectionObserver
-that draws the highlighter on `*key phrases*` once in view), `AsciiGlobe` (the spinning header
-globe; its first frame renders on the server), `ThemeToggle`, `CopyEmail` (the email link copies
-itself), `CommandPalette` (⌘K; its items are built as plain data in `Footer`) and `CaseKeys`
-(← → between case studies) are the **only** `"use client"` components. Keep everything else a Server Component.
+`src/lib/station.ts` is the only link between pages and the desk. `StationMark` (in `PageShell`)
+sets the station on mount, `StationSection` sets it while a section is in view (projects page), and
+`StationLink` makes the target object hop on hover. `Stage` listens and flies the camera, so the
+canvas survives navigation.
+
+The desk is plain Three.js in `src/lib/desk/`, with no model files: `stations` (positions, camera
+framing, backdrop colours, target paths), `scene` (camera, input, render loop), `kit` (shared
+materials and helpers, the `DeskObject` interface), `toon` (flat shading and outlines), one builder
+per object (`computer`, `kiosk`, `lamp`, `book`, `badge`, `gadgets`), `decals` and `screen`. Objects
+get `progress` (page scroll, 0…1) every frame. `Stage` imports `scene` dynamically once the page is
+idle; never import `three` statically outside this folder (`stations.ts` stays free of it because
+the layout uses it). Without WebGL the server-rendered `AsciiGlobe` stays.
+
+Client components: `Stage`, `StationMark` (all three exports), `SpinHint`, `AsciiGlobe`, `Marker`
+(the highlighter on `*key phrases*`), `LocaleSwitcher`, `ThemeToggle`, `CopyEmail`,
+`CommandPalette` (⌘K; its items are built as plain data in `Footer`) and `CaseKeys` (← → between
+case studies). Keep everything else a Server Component.
 
 Dark mode follows `prefers-color-scheme` until the visitor picks LIGHT/DARK in the footer; the pick
 is stored in `localStorage` and set as `data-theme` on `<html>` by an inline script in the layout
@@ -86,7 +98,7 @@ extension.
 - Server Components read the locale with `getI18n()` (`src/i18n/dictionary.ts`), which resolves
   `[lang]` through `next/root-params` — no prop drilling. It cannot be called from Client
   Components, Server Actions or Route Handlers, so client components take translated strings as
-  props (see how `ProjectsGrid` receives `t` and `locale`).
+  props (see how `Stage` receives `objects` and `label`).
 - Build internal hrefs with `withLocale(locale, path)`; it returns the path unchanged for the
   default locale. `stripLocale` is its inverse, used by `LocaleSwitcher`.
 - `src/i18n/types.ts` defines `Dictionary` explicitly (rather than inferring from `en`), so a
@@ -102,14 +114,14 @@ extension.
 Tailwind v4 only — utility classes in JSX, no CSS modules, no inline `style`.
 All colors are CSS custom properties in `src/app/globals.css`, exposed to Tailwind via
 `@theme inline` (`--color-ink` → `text-ink`/`bg-ink`/`border-ink`). Add a new color by defining
-it in `:root` **and** mapping it in `@theme inline`; brand colors for case heroes follow the
+it in `:root` **and** mapping it in `@theme inline`; brand colors follow the
 `--globerce` / `--jaryq-bg` naming.
 
-Two fonts are loaded in `[lang]/layout.tsx` via `next/font/google` and exposed as CSS variables
-consumed by the `.font-primary` (IBM Plex Mono, the body default) and `.font-display` (Unbounded)
-base classes — not by Tailwind font utilities. IBM Plex Mono needs the `cyrillic-ext` subset:
-Google's `cyrillic` subset stops at U+45F and omits the Kazakh letters Ә Ғ Қ Ң Ү Ө Һ.
+Three fonts are loaded in `[lang]/layout.tsx` via `next/font/google` and mapped to Tailwind
+utilities in `@theme inline`: `font-sans` (IBM Plex Sans, the body default, for reading),
+`font-mono` (IBM Plex Mono, for labels, nav, buttons) and `font-display` (Unbounded 800, for
+headlines). All need the `cyrillic-ext` subset: Google's `cyrillic` subset stops at U+45F and omits
+the Kazakh letters Ә Ғ Қ Ң Ү Ө Һ.
 
-The design is uppercase monospace at a small base size (`text-[13px]`, `tracking-[0.6px]`),
-centered in a ~500–520px column. Copy is written uppercase in the dictionaries themselves rather
-than with `text-transform`.
+Copy is sentence case; short labels, nav items and buttons are uppercase, written that way in the
+dictionaries rather than with `text-transform`.

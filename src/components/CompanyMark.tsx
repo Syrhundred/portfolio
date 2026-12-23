@@ -36,7 +36,7 @@ export function CompanyMark({ slug }: { slug: CaseSlug }) {
   }
 }
 
-/** Jaryq Lab's six-armed star; also used large in `CaseHero`. */
+/** Jaryq Lab's six-armed star. */
 export function JaryqMark({ className }: { className: string }) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden className={className}>

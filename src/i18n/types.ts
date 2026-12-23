@@ -33,7 +33,9 @@ export type Dictionary = {
     linkedin: string;
     /** Shown on hover over the email link, which copies the address. */
     copyEmail: string;
-    /** Under the header globe until the visitor first drags it. */
+    /** Accessible name of the 3D desk. */
+    stage: string;
+    /** On the home page's 3D desk until the visitor first drags it. */
     spinGlobe: string;
     /** Shown in place of the email for a moment after copying. */
     copied: string;
@@ -68,9 +70,6 @@ export type Dictionary = {
     contact: string;
   };
   projectsPage: {
-    filters: { all: string; apps: string; websites: string; other: string };
-    /** "{count} PROJECTS" — `{count}` is substituted. */
-    count: PluralForms;
     screenshot: string;
     items: Record<ProjectId, { name: string; type: string; description: string }>;
   };

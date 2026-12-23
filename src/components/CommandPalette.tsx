@@ -186,7 +186,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
         onClick={show}
         aria-hidden={!nudge}
         tabIndex={nudge ? 0 : -1}
-        className={`fixed bottom-6 left-1/2 z-10 -translate-x-1/2 cursor-pointer border border-ink bg-paper px-3.5 py-2.5 text-[11px] tracking-[0.5px] whitespace-nowrap text-ink shadow-[0_6px_20px_-8px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-300 ${
+        className={`fixed bottom-6 left-1/2 z-10 -translate-x-1/2 cursor-pointer border border-ink bg-paper px-3.5 py-2.5 font-mono text-[11px] tracking-[0.5px] whitespace-nowrap text-ink shadow-[0_6px_20px_-8px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-300 ${
           nudge ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
@@ -198,7 +198,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
         aria-label={text.label}
         // a click on the backdrop lands on the <dialog> itself
         onClick={(e) => e.target === e.currentTarget && hide()}
-        className="mx-auto mt-[12vh] w-[min(460px,calc(100vw-40px))] border text-left border-ink bg-paper p-0 text-[13px] tracking-[0.6px] text-ink transition-[opacity,translate] duration-150 backdrop:bg-black/35 starting:open:translate-y-1 starting:open:opacity-0"
+        className="mx-auto mt-[12vh] w-[min(460px,calc(100vw-40px))] border text-left border-ink bg-paper p-0 font-mono text-[13px] leading-[1.4] tracking-[0.6px] text-ink transition-[opacity,translate] duration-150 backdrop:bg-black/35 starting:open:translate-y-1 starting:open:opacity-0"
       >
         <input
           autoFocus

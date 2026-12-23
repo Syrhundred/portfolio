@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { HOME } from "@/data/earth";
 import { site } from "@/data/site";
@@ -24,15 +25,22 @@ const PIN = "#e5484d";
  * The link-preview card: the ASCII globe (Kazakhstan facing) on the left, a
  * title block on the right, the site's address at the bottom.
  */
-export async function ogImage({
-  eyebrow,
-  title,
-  lines,
-}: {
-  eyebrow: string;
-  title: string;
-  lines: string[];
-}) {
+export async function ogImage(card: Card) {
+  return new Response(await render(card), {
+    headers: { "Content-Type": ogContentType },
+  });
+}
+
+type Card = { eyebrow: string; title: string; lines: string[] };
+
+/**
+ * The PNG itself. Cached because it reads the fonts from disk: with Cache
+ * Components an uncached file read may end prerendering, which left a random
+ * card to be drawn on request.
+ */
+async function render({ eyebrow, title, lines }: Card): Promise<ArrayBuffer> {
+  "use cache";
+  cacheLife("max");
   const [regular, bold] = await fonts;
   const globe = frame(HOME_LON);
   // The static Plex TTF has no "●"; the pin reads as (@) here.
@@ -48,7 +56,7 @@ export async function ogImage({
     letterSpacing: 0,
   };
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -118,4 +126,5 @@ export async function ogImage({
       ],
     },
   );
+  return image.arrayBuffer();
 }

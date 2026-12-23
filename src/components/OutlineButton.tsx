@@ -7,7 +7,7 @@ type Props = {
 };
 
 const className =
-  "shrink-0 border border-ink px-4 py-2.5 transition-colors hover:bg-ink hover:text-paper";
+  "shrink-0 border font-mono text-[12px] tracking-[0.5px] border-ink px-4 py-2.5 transition-colors hover:bg-ink hover:text-paper";
 
 export function OutlineButton({ href, children, external }: Props) {
   if (external) {

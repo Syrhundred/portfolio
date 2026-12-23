@@ -1,4 +1,3 @@
-import { AsciiGlobe } from "@/components/AsciiGlobe";
 import { OutlineButton } from "@/components/OutlineButton";
 import { PageShell } from "@/components/PageShell";
 import { withLocale } from "@/i18n/config";
@@ -14,15 +13,14 @@ export default async function NotFound() {
   const { locale, dict } = await getI18n();
 
   return (
-    <PageShell>
+    <PageShell station="home">
       <title>{dict.notFound.title}</title>
-      <AsciiGlobe hint={dict.actions.spinGlobe} />
-      <div className="flex flex-col items-center gap-3 pt-7 pb-9 text-center">
-        <p className="font-display text-[40px] leading-none tracking-normal">404</p>
-        <h1 className="pt-2">{dict.notFound.heading}</h1>
-        <p className="max-w-[360px] text-muted">{dict.notFound.text}</p>
+      <div className="flex flex-col items-start gap-5">
+        <p className="font-display text-[clamp(64px,9vw,140px)] leading-none tracking-[-0.04em]">404</p>
+        <h1 className="text-[22px] leading-snug">{dict.notFound.heading}</h1>
+        <p className="max-w-[46ch] pb-4 text-soft">{dict.notFound.text}</p>
+        <OutlineButton href={withLocale(locale, "/")}>{dict.notFound.home}</OutlineButton>
       </div>
-      <OutlineButton href={withLocale(locale, "/")}>{dict.notFound.home}</OutlineButton>
     </PageShell>
   );
 }

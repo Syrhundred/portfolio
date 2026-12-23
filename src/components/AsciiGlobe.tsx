@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Whee } from "@/components/SpinHint";
 import { HOME } from "@/data/earth";
 import { frame, HOME_LON } from "@/lib/globe";
+import { hasSpun, markSpun } from "@/lib/spun";
 import { useTheme } from "@/lib/useTheme";
 
 /*
- * The header globe: `frame()` from src/lib/globe.ts, turning slowly.
+ * What the stage shows until (or instead of) the 3D desk: `frame()` from src/lib/globe.ts, turning slowly.
  *
  * The first frame (Kazakhstan facing the viewer) renders on the server, so the
  * page does not jump on hydration. It can be dragged sideways to spin it; let
@@ -20,42 +22,13 @@ const FRICTION = 0.996; // per ms: a fling fades to the idle turn in ~1 s
 const MAX_FLING = 0.02; // rad/ms
 const WHEE = 0.008; // rad/ms (~1200 px/s on desktop): a fling this hard gets a cheer
 
-/* "Has this visitor spun the globe yet?", kept across visits so the hint
-   only teaches once. The server answers "yes": no hint in the HTML, it fades
-   in after hydration for first-timers. */
-const SPUN_KEY = "globe-spun";
-const SPUN_EVENT = "globespun";
-function onSpun(cb: () => void) {
-  window.addEventListener(SPUN_EVENT, cb);
-  return () => window.removeEventListener(SPUN_EVENT, cb);
-}
-let spunNow = false; // covers browsers where storage is unavailable
-function hasSpun() {
-  if (spunNow) return true;
-  try {
-    return localStorage.getItem(SPUN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-function markSpun() {
-  spunNow = true;
-  try {
-    localStorage.setItem(SPUN_KEY, "1");
-  } catch {
-    // storage unavailable: the hint stays hidden until the next page load
-  }
-  window.dispatchEvent(new Event(SPUN_EVENT));
-}
-
 const layer =
-  "col-start-1 row-start-1 m-0 font-[inherit] text-[1.16cqw] leading-[1.276cqw] whitespace-pre";
+  "col-start-1 row-start-1 m-0 font-mono text-[1.16cqw] leading-[1.276cqw] whitespace-pre";
 
-export function AsciiGlobe({ hint }: { hint: string }) {
+export function AsciiGlobe() {
   const [center, setCenter] = useState(HOME_LON);
   const dark = useTheme() === "dark";
   const box = useRef<HTMLDivElement>(null);
-  const spun = useSyncExternalStore(onSpun, hasSpun, () => true);
   // Counts hard flings; each new value remounts the cheer to replay it.
   const [whee, setWhee] = useState(0);
 
@@ -161,23 +134,7 @@ export function AsciiGlobe({ hint }: { hint: string }) {
           {pin}
         </pre>
       </div>
-      {whee > 0 && (
-        <p
-          key={whee}
-          aria-hidden
-          className="font-display pointer-events-none absolute top-[8%] text-[15px] tracking-normal text-pin [text-shadow:0_0_8px_var(--pin)] animate-whee"
-        >
-          WHEEE!
-        </p>
-      )}
-      <p
-        aria-hidden
-        className={`pointer-events-none absolute bottom-[3%] text-[10px] tracking-[0.5px] text-muted transition-opacity ${
-          spun ? "opacity-0 duration-300" : "opacity-100 delay-1000 duration-700"
-        }`}
-      >
-        <span className="inline-block motion-safe:animate-nudge">{hint}</span>
-      </p>
+      <Whee count={whee} />
     </div>
   );
 }
