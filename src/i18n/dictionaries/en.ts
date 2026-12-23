@@ -3,7 +3,8 @@ import type { Dictionary } from "@/i18n/types";
 export const en: Dictionary = {
   name: "Syrkhan Madiyev",
   role: "Frontend developer",
-  nav: { work: "WORK EXPERIENCE", projects: "PROJECTS", about: "ABOUT" },
+  workTitle: "WORK EXPERIENCE",
+  nav: { work: "WORK", projects: "PROJECTS", about: "ABOUT" },
   actions: {
     view: "VIEW",
     back: "BACK",
@@ -45,6 +46,8 @@ export const en: Dictionary = {
     role: "ROLE",
     stack: "STACK",
     highlights: "WHAT I DID",
+    dates: "DATES",
+    prevProject: "PREVIOUS PROJECT",
     nextProject: "NEXT PROJECT",
   },
   cases: {
@@ -176,7 +179,6 @@ export const en: Dictionary = {
     hint: "↑↓ MOVE · ENTER OPEN · ESC CLOSE",
   },
   footer: {
-    inquiries: "FOR ALL INQUIRIES PLEASE EMAIL {email}",
     cv: "CV.PDF",
     language: "Language",
     theme: { label: "Theme", light: "LIGHT", dark: "DARK" },

@@ -4,6 +4,7 @@ export const kk: Dictionary = {
   // Latin, as on the English page. Replace with "СЫРХАН МӘДИЕВ" if you prefer.
   name: "Syrkhan Madiyev",
   role: "Фронтенд-әзірлеуші",
+  workTitle: "ЖҰМЫС ТӘЖІРИБЕСІ",
   nav: { work: "ТӘЖІРИБЕ", projects: "ЖОБАЛАР", about: "МЕН ТУРАЛЫ" },
   actions: {
     view: "КӨРУ",
@@ -46,6 +47,8 @@ export const kk: Dictionary = {
     role: "ЛАУАЗЫМЫ",
     stack: "СТЕК",
     highlights: "АТҚАРҒАН ЖҰМЫСТАР",
+    dates: "КЕЗЕҢ",
+    prevProject: "АЛДЫҢҒЫ ЖОБА",
     nextProject: "КЕЛЕСІ ЖОБА",
   },
   cases: {
@@ -180,7 +183,6 @@ export const kk: Dictionary = {
     hint: "↑↓ ТАҢДАУ · ENTER АШУ · ESC ЖАБУ",
   },
   footer: {
-    inquiries: "БАРЛЫҚ СҰРАҚТАР БОЙЫНША ЖАЗЫҢЫЗ: {email}",
     cv: "CV.PDF",
     language: "Тіл",
     theme: { label: "Тақырып", light: "АШЫҚ", dark: "ҚАРАҢҒЫ" },

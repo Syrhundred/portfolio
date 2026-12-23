@@ -54,7 +54,7 @@ const shortcut = () =>
   /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "CTRL K";
 
 /**
- * ⌘K / Ctrl+K (or the footer button) opens a searchable list of every page,
+ * ⌘K / Ctrl+K (or the footer button, shown where there is a mouse) opens a searchable list of every page,
  * case study, project and site action. A native <dialog>: focus is trapped,
  * Esc closes it, and the rest of the page is inert while it is open.
  */
@@ -176,7 +176,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
         type="button"
         onClick={show}
         aria-haspopup="dialog"
-        className="cursor-pointer transition-colors hover:text-ink"
+        className="hidden h-11 cursor-pointer items-center gap-2 transition-colors hover:text-ink pointer-fine:flex"
       >
         {text.open} <kbd className="font-[inherit]">{keys}</kbd>
       </button>
@@ -186,7 +186,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
         onClick={show}
         aria-hidden={!nudge}
         tabIndex={nudge ? 0 : -1}
-        className={`fixed bottom-6 left-1/2 z-10 -translate-x-1/2 cursor-pointer border border-ink bg-paper px-3.5 py-2.5 font-mono text-[11px] tracking-[0.5px] whitespace-nowrap text-ink shadow-[0_6px_20px_-8px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-300 ${
+        className={`fixed bottom-6 left-1/2 z-10 -translate-x-1/2 cursor-pointer border border-ink bg-paper px-3.5 py-2.5 font-mono text-[13px] tracking-[0.5px] whitespace-nowrap text-ink shadow-[0_6px_20px_-8px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-300 ${
           nudge ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
@@ -230,7 +230,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
           {results.map((item, i) => (
             <li key={item.id} role="presentation">
               {item.group !== results[i - 1]?.group && (
-                <p aria-hidden className="px-4 pt-2.5 pb-1 text-[11px] tracking-[0.5px] text-muted">
+                <p aria-hidden className="px-4 pt-2.5 pb-1 text-[13px] tracking-[0.5px] text-muted">
                   {item.group}
                 </p>
               )}
@@ -247,7 +247,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
                 <span>{copied === item.id ? `${text.copied} ✓` : item.label}</span>
                 {item.detail && (
                   <span
-                    className={`truncate text-[11px] tracking-[0.5px] ${
+                    className={`truncate text-[13px] tracking-[0.5px] ${
                       i === current ? "text-paper/70" : "text-muted"
                     }`}
                   >
@@ -258,7 +258,7 @@ export function CommandPalette({ items, text }: { items: PaletteItem[]; text: Te
             </li>
           ))}
         </ul>
-        <p className="border-t border-line px-4 py-2.5 text-[10px] tracking-[0.4px] text-muted">
+        <p className="border-t border-line px-4 py-2.5 text-[13px] tracking-[0.4px] text-muted">
           {text.hint}
         </p>
       </dialog>

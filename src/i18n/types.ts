@@ -26,6 +26,8 @@ export type Dictionary = {
    */
   name: string;
   role: string;
+  /** Heading of the work list on the home page. */
+  workTitle: string;
   nav: { work: string; projects: string; about: string };
   actions: {
     view: string;
@@ -56,6 +58,8 @@ export type Dictionary = {
     role: string;
     stack: string;
     highlights: string;
+    dates: string;
+    prevProject: string;
     nextProject: string;
   };
   cases: Record<CaseSlug, CaseText>;
@@ -92,8 +96,6 @@ export type Dictionary = {
     hint: string;
   };
   footer: {
-    /** "{email}" is substituted. */
-    inquiries: string;
     cv: string;
     language: string;
     theme: { label: string; light: string; dark: string };

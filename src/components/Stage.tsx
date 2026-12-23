@@ -14,7 +14,7 @@ import { useTheme } from "@/lib/useTheme";
 export type StageObject = { href: string; name: string };
 
 /**
- * The 3D desk beside every page (above it on phones). It lives in the root
+ * The 3D desk beside every page (above it on phones, where scrolling shrinks it to a strip). It lives in the root
  * layout, so it survives navigation: pages only say where they are (see
  * `src/lib/station.ts`) and the camera flies there.
  *
@@ -39,6 +39,7 @@ export function Stage({
   // Kept after the mouse leaves, so the label does not blank while fading.
   const [named, setNamed] = useState<Station | RoomThing>("home");
   const [atHome, setAtHome] = useState(true);
+  const [strip, setStrip] = useState(false);
   const [whee, setWhee] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -92,6 +93,7 @@ export function Stage({
     return desk.mount(box.current, {
       onSpin: markSpun,
       onWhee: () => setWhee((n) => n + 1),
+      onStrip: setStrip,
       onTheme: setTheme,
       onOpen: (station) => router.push(objects[station].href),
       onHover: (target) => {
@@ -102,7 +104,7 @@ export function Stage({
   }, [desk, router, objects]);
 
   return (
-    <aside className="sticky top-0 z-20 flex h-[36svh] items-center justify-center overflow-hidden border-b border-ink bg-thumb select-none [view-transition-name:stage] lg:fixed lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2 lg:border-b-0 lg:border-l">
+    <aside className="sticky top-[min(0px,calc(var(--spacing-strip)-36svh))] z-20 flex h-[36svh] items-center justify-center overflow-hidden border-b border-ink bg-thumb select-none [view-transition-name:stage] lg:fixed lg:top-0 lg:bottom-0 lg:right-0 lg:h-auto lg:w-1/2 lg:border-b-0 lg:border-l">
       {desk ? (
         <>
           <div
@@ -114,13 +116,13 @@ export function Stage({
           <Whee count={whee} />
           <p
             aria-hidden
-            className={`pointer-events-none absolute bottom-6 max-w-[min(90%,380px)] border border-ink bg-paper px-3 py-2 text-center font-mono text-[11px] leading-[1.5] tracking-[0.5px] transition-[opacity,translate] duration-200 ${
+            className={`pointer-events-none absolute bottom-3 lg:bottom-6 max-w-[min(90%,380px)] border border-ink bg-paper px-3 py-2 text-center font-mono text-[13px] leading-[1.5] tracking-[0.5px] transition-[opacity,translate] duration-200 ${
               hover ? "" : "translate-y-1 opacity-0"
             }`}
           >
             {named in facts ? facts[named as RoomThing] : `${objects[named as Station].name} →`}
           </p>
-          {atHome && !hover && <SpinHint>{hint}</SpinHint>}
+          {atHome && !hover && !strip && <SpinHint>{hint}</SpinHint>}
         </>
       ) : (
         <AsciiGlobe />

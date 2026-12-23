@@ -3,7 +3,7 @@ import { StationSection } from "@/components/StationMark";
 import { projects } from "@/data/projects";
 import { getI18n } from "@/i18n/dictionary";
 
-/** One tall section per project, so each gets its moment on the 3D desk. */
+/** One section per project; each gets its moment on the 3D desk. */
 export async function ProjectList() {
   const { dict } = await getI18n();
   const t = dict.projectsPage;
@@ -12,7 +12,7 @@ export async function ProjectList() {
     const text = t.items[project.id];
     const body = (
       <>
-        <p className="flex justify-between gap-4 font-mono text-[12px] tracking-[0.5px] text-muted">
+        <p className="flex justify-between gap-4 font-mono text-[13px] tracking-[0.5px] text-muted">
           <span>
             {String(i + 1).padStart(2, "0")} — {text.type}
           </span>
@@ -31,7 +31,7 @@ export async function ProjectList() {
       <StationSection
         key={project.id}
         at={project.id}
-        className="flex min-h-[58svh] scroll-mt-[40svh] flex-col justify-center border-t border-line py-12 lg:min-h-[78svh] lg:scroll-mt-0"
+        className="flex flex-col border-t border-line py-10 lg:py-14"
       >
         {project.href ? (
           <a href={project.href} target="_blank" rel="noreferrer" className={className}>

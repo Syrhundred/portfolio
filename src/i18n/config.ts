@@ -1,4 +1,5 @@
-export const locales = ["en", "ru", "kk"] as const;
+/** In the order the language menus show them. */
+export const locales = ["kk", "en", "ru"] as const;
 
 export type Locale = (typeof locales)[number];
 

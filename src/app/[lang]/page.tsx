@@ -36,8 +36,8 @@ export default async function WorkPage() {
         </p>
       </header>
 
-      <h2 className="pt-16 pb-4 font-mono text-[12px] tracking-[0.5px] text-muted">
-        {dict.nav.work}
+      <h2 className="pt-16 pb-4 font-mono text-[13px] tracking-[0.5px] text-muted">
+        {dict.workTitle}
       </h2>
       <ul>
         {work.map(({ slug }) => {
@@ -57,8 +57,8 @@ export default async function WorkPage() {
                       {item.company}
                     </span>
                   </ViewTransition>
-                  <span className="text-[15px] text-soft">{item.project}</span>
-                  <span className="font-mono text-[11px] text-muted">{item.dates}</span>
+                  <span className="text-[15px] text-soft sm:text-[16px]">{item.project}</span>
+                  <span className="font-mono text-[13px] text-muted">{item.dates}</span>
                 </span>
                 <span
                   aria-hidden

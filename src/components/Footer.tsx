@@ -1,5 +1,6 @@
 import { CommandPalette, type PaletteItem } from "@/components/CommandPalette";
 import { CopyEmail } from "@/components/CopyEmail";
+import { OutlineButton, outlineButton } from "@/components/OutlineButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { phoneHref, site } from "@/data/site";
@@ -7,8 +8,6 @@ import { projects } from "@/data/projects";
 import { work } from "@/data/work";
 import { localeNames, locales, withLocale } from "@/i18n/config";
 import { getI18n } from "@/i18n/dictionary";
-
-const link = "transition-colors hover:text-ink";
 
 /** So "kaz" or "рус" finds a language whatever the page's locale. */
 const languageWords = {
@@ -77,50 +76,41 @@ export async function Footer() {
     { id: "linkedin", group: p.actions, label: dict.actions.linkedin, action: { kind: "open", href: site.linkedin } },
     { id: "github", group: p.actions, label: "GITHUB", action: { kind: "open", href: site.github } },
   ];
-  const [before, after] = dict.footer.inquiries.split("{email}");
-
   return (
-    <footer className="flex max-w-[640px] flex-col items-start gap-2.5 border-t border-line pt-6 font-mono text-[11px] leading-[1.5] tracking-[0.3px] text-muted">
-      <p>
-        {before}
+    <footer className="flex max-w-[640px] flex-col gap-5 border-t-2 border-ink pt-6 font-mono text-[14px] text-muted">
+      <h2 className="text-[13px] tracking-[0.5px]">{dict.about.contact}</h2>
+      <div className="flex flex-wrap gap-2 max-sm:*:grow max-sm:*:justify-center max-sm:*:first:w-full">
         <CopyEmail
           email={site.email}
           hint={dict.actions.copyEmail}
           copied={dict.actions.copied}
-          className={link}
+          className={outlineButton}
         />
-        {after}
-      </p>
-      <p className="whitespace-pre-wrap">
-        <a href={site.linkedin} target="_blank" rel="noreferrer" className={link}>
-          {dict.actions.linkedin}
-        </a>
-        {"  |  "}
-        <a href={site.cv} target="_blank" rel="noreferrer" className={link}>
-          {dict.footer.cv}
-        </a>
-        {"  |  "}
-        <a href={phoneHref} className={link}>
-          {site.phone}
-        </a>
-      </p>
-      <LocaleSwitcher label={dict.footer.language} />
-      <CommandPalette
-        items={items}
-        text={{
-          label: p.label,
-          open: p.open,
-          placeholder: p.placeholder,
-          empty: p.empty,
-          hint: p.hint,
-          nudge: p.nudge,
-          copied: dict.actions.copied,
-        }}
-      />
-      <ThemeToggle
-        label={dict.footer.theme.label}
-        names={{ light: dict.footer.theme.light, dark: dict.footer.theme.dark }}
-      />
+        <OutlineButton href={site.linkedin}>{dict.actions.linkedin}</OutlineButton>
+        <OutlineButton href={site.cv}>{dict.actions.cv}</OutlineButton>
+      </div>
+      <a href={phoneHref} className="flex h-11 w-fit items-center transition-colors hover:text-ink">
+        {site.phone}
+      </a>
+      <div className="-mt-4 flex flex-wrap items-center justify-between gap-x-6">
+        <LocaleSwitcher label={dict.footer.language} />
+        <ThemeToggle
+          label={dict.footer.theme.label}
+          names={{ light: dict.footer.theme.light, dark: dict.footer.theme.dark }}
+        />
+        <CommandPalette
+          items={items}
+          text={{
+            label: p.label,
+            open: p.open,
+            placeholder: p.placeholder,
+            empty: p.empty,
+            hint: p.hint,
+            nudge: p.nudge,
+            copied: dict.actions.copied,
+          }}
+        />
+      </div>
     </footer>
   );
 }

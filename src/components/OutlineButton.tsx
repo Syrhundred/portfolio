@@ -1,25 +1,16 @@
-import Link from "next/link";
-
 type Props = {
   href: string;
   children: React.ReactNode;
-  external?: boolean;
 };
 
-const className =
-  "shrink-0 border font-mono text-[12px] tracking-[0.5px] border-ink px-4 py-2.5 transition-colors hover:bg-ink hover:text-paper";
+export const outlineButton =
+  "flex min-h-11 shrink-0 items-center border border-ink px-4 font-mono text-[13px] tracking-[0.5px] text-ink transition-colors hover:bg-ink hover:text-paper";
 
-export function OutlineButton({ href, children, external }: Props) {
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noreferrer" className={className}>
-        {children}
-      </a>
-    );
-  }
+/** An outside link as a button. */
+export function OutlineButton({ href, children }: Props) {
   return (
-    <Link href={href} className={className}>
+    <a href={href} target="_blank" rel="noreferrer" className={outlineButton}>
       {children}
-    </Link>
+    </a>
   );
 }

@@ -9,12 +9,12 @@ export function StackField({ label, stack }: { label: string; stack: string }) {
   }));
   return (
     <div className="flex flex-col gap-2">
-      <h2 className="font-mono text-[12px] tracking-[0.5px] text-muted">{label}</h2>
+      <h2 className="font-mono text-[13px] tracking-[0.5px] text-muted">{label}</h2>
       <ul className="flex flex-wrap gap-1.5">
         {items.map(({ name, core }) => (
           <li
             key={name}
-            className={`border px-2.5 py-1 font-mono text-[12px] ${
+            className={`border px-2.5 py-1 font-mono text-[13px] ${
               core ? "border-ink text-ink" : "border-thumb-line text-soft"
             }`}
           >

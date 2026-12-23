@@ -50,7 +50,7 @@ export function CopyEmail({
           screens skip it and go straight to COPIED. */}
       <span
         id={hintId}
-        className={`pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 translate-y-0.5 border border-ink bg-paper px-1.5 py-[3px] text-[9px] leading-none tracking-[0.4px] whitespace-nowrap text-ink no-underline opacity-0 transition-[opacity,translate] duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 ${done ? "invisible" : ""}`}
+        className={`pointer-events-none absolute bottom-full left-1/2 mb-1.5 -translate-x-1/2 translate-y-0.5 border border-ink bg-paper px-1.5 py-[3px] text-[13px] leading-none tracking-[0.4px] whitespace-nowrap text-ink no-underline opacity-0 transition-[opacity,translate] duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 ${done ? "invisible" : ""}`}
       >
         {hint}
       </span>

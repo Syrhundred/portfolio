@@ -44,6 +44,8 @@ export type Handlers = {
   onSpin: () => void;
   onWhee: () => void;
   onTheme: (theme: Theme) => void;
+  /** Scrolling has left only a strip of the stage on screen (phones). */
+  onStrip: (strip: boolean) => void;
   /** Another object was clicked. */
   onOpen: (station: Station) => void;
   /**
@@ -346,14 +348,37 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       raf = requestAnimationFrame(tick);
     };
 
+    /**
+     * On phones the stage slides up under the top edge until a strip is left.
+     * The canvas keeps its size (resizing it on every scroll frame is slow);
+     * the view is drawn into the part still on screen, so the object shrinks
+     * with it instead of being cut off.
+     */
+    let shown = 0;
+    const frame = () => {
+      const { clientWidth: w, clientHeight: h } = el;
+      const r = el.getBoundingClientRect();
+      const next = Math.round(Math.min(h, r.bottom - Math.max(r.top, 0)));
+      if (!w || next < 1 || next === shown) return;
+      const before = goals().dist;
+      shown = next;
+      camera.aspect = w / next;
+      camera.updateProjectionMatrix();
+      renderer.setViewport(0, 0, w, next);
+      outline.uniforms.resolution.value.set(w, next);
+      // Rescale, so a flight under way goes on undisturbed.
+      flight.dist.x *= goals().dist / before;
+      on.onStrip(next < h * 0.7);
+      wake();
+    };
+
     const resize = new ResizeObserver(() => {
       const { clientWidth: w, clientHeight: h } = el;
       if (!w || !h) return;
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
       renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      outline.uniforms.resolution.value.set(w, h);
+      shown = 0; // setSize reset the viewport
+      frame();
       flight.dist.jump(goals().dist);
       // Draw now: resizing cleared the canvas, and waiting a frame would flash.
       if (placed) draw();
@@ -371,6 +396,7 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
     io.observe(el);
 
     const scrolled = () => {
+      frame();
       const room = document.documentElement.scrollHeight - innerHeight;
       // A page too short to scroll shows its end state.
       const next = room > 40 ? Math.min(1, Math.max(0, scrollY / (room * 0.92))) : 1;
@@ -388,7 +414,7 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       ray.setFromCamera(
         new Vector2(
           ((e.clientX - r.left) / r.width) * 2 - 1,
-          1 - ((e.clientY - r.top) / r.height) * 2,
+          1 - ((e.clientY - (r.bottom - shown)) / shown) * 2,
         ),
         camera,
       );

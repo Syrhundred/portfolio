@@ -81,8 +81,12 @@ from `dict.room`. The wall is only the background colour, hidden when the camera
 idle; never import `three` statically outside this folder (`stations.ts` stays free of it because
 the layout uses it). Without WebGL the server-rendered `AsciiGlobe` stays.
 
+The top bar (`SiteNav`) is sticky. On phones the stage scrolls away until a strip of `--spacing-strip`
+is left with the bar under it; `scene.ts` draws into the visible part only (`frame()`), so the canvas
+is never resized while scrolling. Small text is 13px at least, tap targets about 44px.
+
 Client components: `Stage`, `StationMark` (all three exports), `SpinHint`, `AsciiGlobe`, `Marker`
-(the highlighter on `*key phrases*`), `LocaleSwitcher`, `ThemeToggle`, `CopyEmail`,
+(the highlighter on `*key phrases*`), `LocaleSwitcher`, `ThemeToggle` (each also exports its top-bar version), `CopyEmail`,
 `CommandPalette` (⌘K; its items are built as plain data in `Footer`) and `CaseKeys` (← → between
 case studies). Keep everything else a Server Component.
 

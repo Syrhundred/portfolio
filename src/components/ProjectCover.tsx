@@ -37,7 +37,7 @@ export function ProjectCover({
               className="object-cover"
             />
           ) : (
-            <span className="text-[11px] tracking-[0.5px] text-tab-off">
+            <span className="text-[13px] tracking-[0.5px] text-tab-off">
               {placeholder}
             </span>
           )}
@@ -88,7 +88,7 @@ function SeruenCover({ name }: { name: string }) {
       </div>
       <p
         aria-hidden
-        className={`absolute bottom-[9px] text-[10px] tracking-[0.5px] text-seruen opacity-0 transition-[opacity,--steps] ${tick} [counter-reset:steps_var(--steps)] before:content-[counter(steps)] card-hover:opacity-100 card-hover:[--steps:4376]`}
+        className={`absolute bottom-[9px] text-[13px] tracking-[0.5px] text-seruen opacity-0 transition-[opacity,--steps] ${tick} [counter-reset:steps_var(--steps)] before:content-[counter(steps)] card-hover:opacity-100 card-hover:[--steps:4376]`}
       >
         {" "}
         / 10 000
@@ -152,7 +152,7 @@ function EduKeyCover({ name }: { name: string }) {
       </div>
       <div
         aria-hidden
-        className="absolute bottom-[14px] flex items-center gap-2 text-[10px] tracking-[0.5px] text-edukey opacity-0 transition-opacity duration-300 card-hover:opacity-100"
+        className="absolute bottom-[14px] flex items-center gap-2 text-[13px] tracking-[0.5px] text-edukey opacity-0 transition-opacity duration-300 card-hover:opacity-100"
       >
         <span>ҰБТ</span>
         <span className="h-[3px] w-[64px] overflow-hidden bg-edukey/20">

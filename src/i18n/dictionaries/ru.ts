@@ -4,6 +4,7 @@ export const ru: Dictionary = {
   // Latin, as on the English page. Replace with "СЫРХАН МАДИЕВ" if you prefer.
   name: "Syrkhan Madiyev",
   role: "Фронтенд-разработчик",
+  workTitle: "ОПЫТ РАБОТЫ",
   nav: { work: "ОПЫТ", projects: "ПРОЕКТЫ", about: "ОБО МНЕ" },
   actions: {
     view: "СМОТРЕТЬ",
@@ -46,6 +47,8 @@ export const ru: Dictionary = {
     role: "ДОЛЖНОСТЬ",
     stack: "СТЕК",
     highlights: "ЧТО Я ДЕЛАЛ",
+    dates: "ПЕРИОД",
+    prevProject: "ПРЕДЫДУЩИЙ ПРОЕКТ",
     nextProject: "СЛЕДУЮЩИЙ ПРОЕКТ",
   },
   cases: {
@@ -186,7 +189,6 @@ export const ru: Dictionary = {
     hint: "↑↓ ВЫБОР · ENTER ОТКРЫТЬ · ESC ЗАКРЫТЬ",
   },
   footer: {
-    inquiries: "ПО ВСЕМ ВОПРОСАМ ПИШИТЕ НА {email}",
     cv: "CV.PDF",
     language: "Язык",
     theme: { label: "Тема", light: "СВЕТЛАЯ", dark: "ТЁМНАЯ" },

@@ -73,6 +73,11 @@
   color-scheme: dark;
 }
 
+@theme {
+  /* What stays of the 3D stage on phones once the page is scrolled. */
+  --spacing-strip: 5.5rem;
+}
+
 @theme inline {
   /* Sans for reading, mono for labels, Unbounded for headlines. */
   --font-sans: var(--font-plex-sans), "IBM Plex Sans", system-ui, sans-serif;
@@ -109,6 +114,13 @@
 }
 
 @layer base {
+  /* Jumps and keyboard focus stop below what sticks to the top. */
+  html {
+    scroll-padding-top: calc(var(--spacing-strip) + 3rem);
+    @variant lg {
+      scroll-padding-top: 3.5rem;
+    }
+  }
   body {
     background: var(--paper);
     color: var(--ink);

@@ -9,7 +9,7 @@ export function SpinHint({ children }: { children: string }) {
   return (
     <p
       aria-hidden
-      className={`pointer-events-none absolute bottom-3 border border-ink bg-paper px-3 py-2 font-mono text-[11px] leading-none tracking-[0.5px] text-ink lg:bottom-6 transition-opacity ${
+      className={`pointer-events-none absolute bottom-3 border border-ink bg-paper px-3 py-2 font-mono text-[13px] leading-none tracking-[0.5px] text-ink lg:bottom-6 transition-opacity ${
         spun ? "opacity-0 duration-300" : "opacity-100 delay-1000 duration-700"
       }`}
     >
