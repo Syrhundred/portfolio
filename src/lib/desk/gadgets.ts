@@ -181,7 +181,7 @@ export function buildKey(kit: Kit): DeskObject {
 export function buildLaptop(kit: Kit): DeskObject {
   const root = new Group();
   const blue = flat("#3a54e8");
-  const lime = flat(kit.marker);
+  const lime = flat(kit.lime);
   add(root, box(2.7, 0.14, 1.8, 0.06), kit.body, -0.5, 0.1, 0.2);
   add(root, box(2.36, 0.03, 0.88, 0.012, 1), kit.dark, -0.5, 0.175, 0);
   const keys = decal(2.24, 0.78, (ctx, w, h) => {

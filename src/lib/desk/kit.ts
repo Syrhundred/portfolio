@@ -59,7 +59,7 @@ export function createKit(mono: string, display: string) {
     ...mats,
     mono,
     display,
-    marker: css.getPropertyValue("--marker").trim(),
+    lime: css.getPropertyValue("--lime").trim(),
     red: css.getPropertyValue("--pin").trim(),
     setTheme(theme: Theme) {
       const p = PALETTE[theme];

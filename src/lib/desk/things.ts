@@ -319,7 +319,7 @@ function turntable(kit: Kit): Thing {
   add(arm, cylinder(0.13, 0.15, 0.2, 20), kit.dark, 0, 0.08, 0);
   rod(arm, new Vector3(0, 0.2, 0), new Vector3(0, 0.16, 1.05), 0.028, kit.trim);
   add(arm, box(0.12, 0.07, 0.2, 0.02, 2), kit.dark, 0, 0.13, 1.08);
-  add(root, cylinder(0.08, 0.08, 0.06, 16), flat(kit.marker), 0.85, 0.37, 0.62);
+  add(root, cylinder(0.08, 0.08, 0.06, 16), flat(kit.lime), 0.85, 0.37, 0.62);
 
   let on = true;
   let swing = -0.42;

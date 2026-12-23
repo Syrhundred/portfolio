@@ -15,7 +15,9 @@
   /* Body copy next to highlighted phrases; 6.6:1 on paper. */
   --soft: #56544e;
   /* Highlighter stroke behind *key phrases* (src/components/Rich.tsx). */
-  --marker: #e6f86b;
+  --marker: #a8d0f0;
+  /* Lime details of the 3D desk: badge, screens, keys. */
+  --lime: #e6f86b;
   /* Text on the marker stays dark in both themes. */
   --marker-ink: #111111;
   /* Height of the marker band: the lower part of the line in light mode, the

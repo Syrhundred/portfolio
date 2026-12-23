@@ -5,7 +5,7 @@ import { flat } from "@/lib/desk/toon";
 /** About: an ID badge on a lanyard. It swings when the desk is dragged. */
 export function buildBadge(kit: Kit): DeskObject {
   const root = new Group();
-  const lime = flat(kit.marker);
+  const lime = flat(kit.lime);
   add(root, cylinder(0.95, 1.02, 0.18, 40), kit.trim, 0, 0.09, -0.4);
   const top = new Vector3(0, 4.5, -0.4);
   rod(root, new Vector3(0, 0.15, -0.4), top, 0.07, kit.dark);
@@ -36,7 +36,7 @@ export function buildBadge(kit: Kit): DeskObject {
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = "#17171a";
     ctx.fillRect(0, 0, w, 150);
-    ctx.fillStyle = kit.marker;
+    ctx.fillStyle = kit.lime;
     ctx.font = `800 52px ${kit.display}`;
     ctx.fillText("HELLO, I'M", 48, 96);
     // a portrait of sorts: the initials on the accent colour
@@ -64,7 +64,7 @@ export function buildBadge(kit: Kit): DeskObject {
     ctx.beginPath();
     ctx.roundRect(0, 0, w, h, 20);
     ctx.clip();
-    ctx.fillStyle = kit.marker;
+    ctx.fillStyle = kit.lime;
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = "#17171a";
     ctx.font = `800 38px ${kit.display}`;

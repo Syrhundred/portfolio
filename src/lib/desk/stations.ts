@@ -32,7 +32,7 @@ export const stations: Record<Station, StationSpec> = {
     az: 0.5,
     el: 0.36,
     fit: [8.3, 7.4],
-    color: same("#e6f86b", "#23261a"),
+    color: same("#a8d0f0", "#1a2838"),
   },
   "globerce-capital": {
     at: [4.3, -1.5],

@@ -60,7 +60,7 @@ export function buildBook(kit: Kit): DeskObject {
     root.add(print);
   }
 
-  const lime = flat(kit.marker);
+  const lime = flat(kit.lime);
   const violet = flat("#6a5cff");
   const shape = box(0.13, 1, 0.13, 0.06, 2);
   const bars: Mesh[] = [];

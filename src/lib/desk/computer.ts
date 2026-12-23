@@ -39,8 +39,8 @@ const GAP = 0.03;
 export function buildComputer(kit: Kit, texture: CanvasTexture) {
   const root = new Group();
   const mats = kit;
-  const { marker, mono, display } = kit;
-  const accent = flat(marker);
+  const { lime, mono, display } = kit;
+  const accent = flat(lime);
   const pin = flat(kit.red);
 
   function add(
@@ -89,7 +89,7 @@ export function buildComputer(kit: Kit, texture: CanvasTexture) {
   const disc = add(
     new CylinderGeometry(0.17, 0.19, 0.2, 28).rotateX(Math.PI / 2), mats.dark, 0, 0, 0.09, knob,
   );
-  const notch = new Mesh(new PlaneGeometry(0.045, 0.14), new MeshBasicMaterial({ color: marker }));
+  const notch = new Mesh(new PlaneGeometry(0.045, 0.14), new MeshBasicMaterial({ color: lime }));
   notch.position.set(0, 0.075, 0.105);
   disc.add(notch);
   notch.raycast = () => {};

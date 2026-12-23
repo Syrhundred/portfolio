@@ -20,7 +20,7 @@ export function createScreen(fontFamily: string) {
   texture.anisotropy = 4;
 
   const css = getComputedStyle(document.documentElement);
-  const lit = css.getPropertyValue("--marker").trim();
+  const lit = css.getPropertyValue("--lime").trim();
   const red = css.getPropertyValue("--pin").trim();
   const globe = makeGlobe(COLS, ROWS);
   const clock = new Intl.DateTimeFormat("en-GB", {

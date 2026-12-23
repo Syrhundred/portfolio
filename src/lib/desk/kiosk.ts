@@ -20,7 +20,7 @@ export function buildKiosk(kit: Kit): DeskObject {
   const FRONT = 0.575;
 
   const sign = decal(1.4, 0.2, (ctx, w, h) => {
-    ctx.fillStyle = kit.marker;
+    ctx.fillStyle = kit.lime;
     ctx.font = `800 22px ${kit.display}`;
     ctx.fillText("CARDKIOSK", w / 2, h / 2 + 1);
   });
@@ -44,14 +44,14 @@ export function buildKiosk(kit: Kit): DeskObject {
     STEPS.forEach((step, i) => {
       const y = 62 + i * 66;
       ctx.globalAlpha = i <= at ? 1 : 0.35;
-      ctx.fillStyle = i === at ? kit.marker : "#f4f2ee";
+      ctx.fillStyle = i === at ? kit.lime : "#f4f2ee";
       ctx.fillText(i < at ? "✓" : i === at ? ">" : "·", 38, y);
       ctx.fillText(step, 84, y);
     });
     ctx.globalAlpha = 1;
     ctx.fillStyle = "#3a3d30";
     ctx.fillRect(38, h - 86, w - 76, 12);
-    ctx.fillStyle = kit.marker;
+    ctx.fillStyle = kit.lime;
     ctx.fillRect(38, h - 86, (w - 76) * p, 12);
     ctx.font = `26px ${kit.mono}`;
     ctx.fillText(p >= 0.98 ? "TAKE YOUR CARD" : `${Math.round(p * 100)}%`, 38, h - 42);
@@ -62,7 +62,7 @@ export function buildKiosk(kit: Kit): DeskObject {
   // Slot and its lip
   add(root, box(1.24, 0.3, 0.14, 0.05), kit.trim, 0, 1.55, FRONT + 0.02);
   add(root, box(1.04, 0.07, 0.06, 0.02), kit.dark, 0, 1.55, FRONT + 0.075);
-  const led = add(root, cylinder(0.035, 0.035, 0.04, 14).rotateX(Math.PI / 2), flat(kit.marker), 0.74, 1.55, FRONT + 0.01);
+  const led = add(root, cylinder(0.035, 0.035, 0.04, 14).rotateX(Math.PI / 2), flat(kit.lime), 0.74, 1.55, FRONT + 0.01);
 
   // Keypad and document scanner
   for (let i = 0; i < 12; i++) {
@@ -71,7 +71,7 @@ export function buildKiosk(kit: Kit): DeskObject {
   add(root, box(0.82, 0.52, 0.06, 0.03), kit.dark, 0.36, 0.95, FRONT);
 
   const scan = decal(0.72, 0.42, (ctx, w, h) => {
-    ctx.strokeStyle = kit.marker;
+    ctx.strokeStyle = kit.lime;
     ctx.lineWidth = 5;
     for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
       const cx = 14 + x * (w - 28);
@@ -82,7 +82,7 @@ export function buildKiosk(kit: Kit): DeskObject {
       ctx.lineTo(cx, cy + (y ? -20 : 20));
       ctx.stroke();
     }
-    ctx.fillStyle = kit.marker;
+    ctx.fillStyle = kit.lime;
     ctx.font = `24px ${kit.mono}`;
     ctx.fillText("SCAN ID", w / 2, h / 2 + 2);
   });
@@ -102,7 +102,7 @@ export function buildKiosk(kit: Kit): DeskObject {
     ctx.beginPath();
     ctx.arc(w * 0.92, h * 0.98, h * 0.72, 0, 7);
     ctx.fill();
-    ctx.fillStyle = kit.marker;
+    ctx.fillStyle = kit.lime;
     ctx.beginPath();
     ctx.arc(w * 0.98, h * 1.06, h * 0.42, 0, 7);
     ctx.fill();
