@@ -27,6 +27,13 @@ const mask = (() => {
   return out;
 })();
 
+/** Whether there is land at a point given in degrees. */
+export const isLand = (lat: number, lon: number) =>
+  mask[
+    Math.floor((0.5 - lat / 180) * EARTH_MASK.height) * EARTH_MASK.width +
+      Math.floor((lon / 360 + 0.5) * EARTH_MASK.width)
+  ] === 1;
+
 type Cell = { i: number; lat: number; lon: number; light: number; rim: boolean };
 
 function project(COLS: number, ROWS: number): Cell[] {

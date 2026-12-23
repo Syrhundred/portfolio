@@ -1,4 +1,5 @@
 import type { ProjectId } from "@/data/projects";
+import type { RoomThing } from "@/data/room";
 import type { CaseSlug } from "@/data/work";
 
 /** CLDR plural categories; `other` is the required fallback. */
@@ -40,6 +41,8 @@ export type Dictionary = {
     /** Shown in place of the email for a moment after copying. */
     copied: string;
   };
+  /** Shown when a personal thing on the 3D desk is pointed at or tapped. */
+  room: Record<RoomThing, string>;
   /** The 404 page. `title` is the browser tab title. */
   notFound: {
     title: string;

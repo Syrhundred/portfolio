@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AsciiGlobe } from "@/components/AsciiGlobe";
 import { SpinHint, Whee } from "@/components/SpinHint";
+import type { RoomThing } from "@/data/room";
 import type { Desk } from "@/lib/desk/scene";
 import { markSpun } from "@/lib/spun";
 import { getStation, onHint, onStation, type Station } from "@/lib/station";
@@ -23,17 +24,20 @@ export type StageObject = { href: string; name: string };
  */
 export function Stage({
   objects,
+  facts,
   label,
   hint,
 }: {
   objects: Record<Station, StageObject>;
+  /** A line about each personal thing in the room. */
+  facts: Record<RoomThing, string>;
   label: string;
   hint: string;
 }) {
   const [desk, setDesk] = useState<Desk | null>(null);
-  const [hover, setHover] = useState<Station | null>(null);
+  const [hover, setHover] = useState<Station | RoomThing | null>(null);
   // Kept after the mouse leaves, so the label does not blank while fading.
-  const [named, setNamed] = useState<Station>("home");
+  const [named, setNamed] = useState<Station | RoomThing>("home");
   const [atHome, setAtHome] = useState(true);
   const [whee, setWhee] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -90,9 +94,9 @@ export function Stage({
       onWhee: () => setWhee((n) => n + 1),
       onTheme: setTheme,
       onOpen: (station) => router.push(objects[station].href),
-      onHover: (station) => {
-        setHover(station);
-        if (station) setNamed(station);
+      onHover: (target) => {
+        setHover(target);
+        if (target) setNamed(target);
       },
     });
   }, [desk, router, objects]);
@@ -110,11 +114,11 @@ export function Stage({
           <Whee count={whee} />
           <p
             aria-hidden
-            className={`pointer-events-none absolute bottom-6 border border-ink bg-paper px-3 py-2 font-mono text-[11px] tracking-[0.5px] transition-[opacity,translate] duration-200 ${
+            className={`pointer-events-none absolute bottom-6 max-w-[min(90%,380px)] border border-ink bg-paper px-3 py-2 text-center font-mono text-[11px] leading-[1.5] tracking-[0.5px] transition-[opacity,translate] duration-200 ${
               hover ? "" : "translate-y-1 opacity-0"
             }`}
           >
-            {objects[named].name} →
+            {named in facts ? facts[named as RoomThing] : `${objects[named as Station].name} →`}
           </p>
           {atHome && !hover && <SpinHint>{hint}</SpinHint>}
         </>

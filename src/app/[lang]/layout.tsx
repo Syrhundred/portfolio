@@ -71,7 +71,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans text-[16px] leading-[1.6] text-ink">
-        <Stage objects={objects} label={dict.actions.stage} hint={dict.actions.spinGlobe} />
+        <Stage objects={objects} facts={dict.room} label={dict.actions.stage} hint={dict.actions.spinGlobe} />
         {children}
         {/* Page views and Core Web Vitals; no-ops outside Vercel. Both need
             enabling in the Vercel dashboard (Analytics, Speed Insights). */}

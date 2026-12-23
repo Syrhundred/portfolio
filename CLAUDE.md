@@ -75,7 +75,9 @@ The desk is plain Three.js in `src/lib/desk/`, with no model files: `stations` (
 framing, backdrop colours, target paths), `scene` (camera, input, render loop), `kit` (shared
 materials and helpers, the `DeskObject` interface), `toon` (flat shading and outlines), one builder
 per object (`computer`, `kiosk`, `lamp`, `book`, `badge`, `gadgets`), `decals` and `screen`. Objects
-get `progress` (page scroll, 0…1) every frame. `Stage` imports `scene` dynamically once the page is
+get `progress` (page scroll, 0…1) every frame. Personal things that open no page (`things` on the desk,
+`wall` with its canvas-2D `posters`) are listed in `src/data/room.ts`; pointing at one shows its line
+from `dict.room`. The wall is only the background colour, hidden when the camera goes behind it. `Stage` imports `scene` dynamically once the page is
 idle; never import `three` statically outside this folder (`stations.ts` stays free of it because
 the layout uses it). Without WebGL the server-rendered `AsciiGlobe` stays.
 

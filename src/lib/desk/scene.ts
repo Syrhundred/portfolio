@@ -23,6 +23,9 @@ import { createScreen } from "@/lib/desk/screen";
 import { DESK, stations } from "@/lib/desk/stations";
 import { flat, outline } from "@/lib/desk/toon";
 import { HOME_LON } from "@/lib/globe";
+import { buildThings, type Thing } from "@/lib/desk/things";
+import { buildWall, WALL_Z } from "@/lib/desk/wall";
+import type { RoomThing } from "@/data/room";
 import type { Station } from "@/lib/station";
 import type { Theme } from "@/lib/theme";
 
@@ -43,8 +46,11 @@ export type Handlers = {
   onTheme: (theme: Theme) => void;
   /** Another object was clicked. */
   onOpen: (station: Station) => void;
-  /** The object under the mouse, unless the camera is already there. */
-  onHover: (station: Station | null) => void;
+  /**
+   * What the pointer is on: an object that opens another page, or a personal
+   * thing with a line about it.
+   */
+  onHover: (target: Station | RoomThing | null) => void;
 };
 
 export type Desk = Awaited<ReturnType<typeof createDesk>>;
@@ -135,6 +141,26 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
     scene.add(shadow);
   }
 
+  // Personal things: on the desk, and on the wall behind it
+  const wall = buildWall(kit, shade);
+  scene.add(wall.root);
+  const standing = buildThings(kit);
+  for (const { root, shadow: r } of standing) {
+    scene.add(root);
+    if (!r) continue;
+    const shadow = new Mesh(disc, shade);
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.scale.set(r, r * 0.72, 1);
+    shadow.position.set(root.position.x + 0.06, 0.014, root.position.z + 0.06);
+    shadow.raycast = () => {};
+    scene.add(shadow);
+  }
+  const things = [...standing, ...wall.things];
+  for (const thing of things) {
+    if (thing.id) thing.root.userData.thing = thing;
+    else thing.root.traverse((o) => (o.raycast = () => {}));
+  }
+
   const camera = new PerspectiveCamera(FOV, 1, 1, 160);
   const ray = new Raycaster();
 
@@ -197,7 +223,8 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
     let nearX = 0;
     let nearY = 0;
     let pressed: Object3D | null = null;
-    let hovered: Station | null = null;
+    let hovered: Station | RoomThing | null = null;
+    let fade: ReturnType<typeof setTimeout> | undefined;
 
     const tick = (now: number) => {
       raf = 0;
@@ -265,6 +292,9 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
           dirty = true;
         }
       }
+      for (const thing of things) {
+        if (thing.update?.({ ...info, active: false })) dirty = true;
+      }
       for (const key of computer.keys.values()) {
         const down = ease(key.down, key.held ? 1 : 0, 32);
         if (down === key.down) continue;
@@ -279,6 +309,7 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       if (!still) globe += GLOBE * dt * 1000;
       if (crt && (now - drawn >= SCREEN_MS || (still && dirty))) {
         drawn = now;
+        if (!still) for (const thing of things) thing.loop?.(now);
         screen.draw(globe, still || now % (BLINK_MS * 2) < BLINK_MS);
         dirty = true;
       }
@@ -303,6 +334,8 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
         look.z + dist * Math.cos(az) * Math.cos(el),
       );
       camera.lookAt(look);
+      // From behind, the wall would hide the desk.
+      wall.root.visible = camera.position.z > WALL_Z;
       renderer.render(scene, camera);
     };
 
@@ -360,16 +393,19 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
         camera,
       );
       // First hit only, so an object hides what is behind it.
-      const hit = ray.intersectObjects(scene.children, true)[0]?.object;
+      const hit = ray.intersectObjects(scene.children.filter((o) => o.visible), true)[0]?.object;
       if (!hit) return null;
       let o: Object3D | null = hit;
-      while (o && !o.userData.station) o = o.parent;
+      while (o && !o.userData.station && !o.userData.thing) o = o.parent;
       if (!o) return null;
+      const thing: Thing | undefined = o.userData.thing;
+      if (thing) return { thing };
       const control = hit.userData.key || hit.parent === computer.knob ? hit : null;
       return { station: o.userData.station as Station, hit, control };
     };
 
-    const hover = (next: Station | null) => {
+    const hover = (next: Station | RoomThing | null) => {
+      clearTimeout(fade);
       if (next === hovered) return;
       hovered = next;
       on.onHover(next);
@@ -392,7 +428,10 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       lastY = e.clientY;
       lastT = e.timeStamp;
       el.setPointerCapture(e.pointerId);
-      if (station === "home") pressed = pick(e)?.control ?? null;
+      if (station === "home") {
+        const under = pick(e);
+        pressed = under && !under.thing ? under.control : null;
+      }
       press(pressed?.userData.key);
     }, { signal });
 
@@ -400,6 +439,11 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       if (!dragging) {
         if (e.pointerType !== "mouse") return;
         const at = pick(e);
+        if (at?.thing) {
+          hover(at.thing.id ?? null);
+          el.dataset.cursor = at.thing.tap ? "pointer" : "";
+          return;
+        }
         const other = at && at.station !== station ? at.station : null;
         hover(other);
         const tappable = at && (other || at.control || objects[at.station].tap);
@@ -434,7 +478,12 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       el.dataset.cursor = "";
       if (travel <= TAP_PX && e.type === "pointerup") {
         const at = pick(e);
-        if (at && at.station !== station) on.onOpen(at.station);
+        if (at?.thing) {
+          at.thing.tap?.();
+          hover(at.thing.id ?? null);
+          // Touch has no "leave", so the line goes away by itself.
+          if (e.pointerType !== "mouse") fade = setTimeout(() => hover(null), 4000);
+        } else if (at && at.station !== station) on.onOpen(at.station);
         else if (pressed) {
           const key: Key | undefined = pressed.userData.key;
           if (!key) on.onTheme(theme === "dark" ? "light" : "dark");
@@ -487,6 +536,7 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
     window.addEventListener("blur", () => lift(), { signal });
 
     return () => {
+      clearTimeout(fade);
       events.abort();
       resize.disconnect();
       page.disconnect();
@@ -505,6 +555,7 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       theme = next;
       kit.setTheme(next);
       computer.setTheme(next);
+      wall.setTheme(next);
       shade.opacity = next === "dark" ? 0.32 : 0.14;
       wake();
     },

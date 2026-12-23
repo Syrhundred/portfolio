@@ -28,10 +28,10 @@ const same = (light: string, dark: string): Record<Theme, Pair> => ({
 export const stations: Record<Station, StationSpec> = {
   home: {
     at: [0, 0],
-    look: [0.45, 1.45, 0],
+    look: [0.45, 1.2, 0],
     az: 0.5,
     el: 0.36,
-    fit: [8.3, 5.4],
+    fit: [8.3, 7.4],
     color: same("#e6f86b", "#23261a"),
   },
   "globerce-capital": {
@@ -61,10 +61,10 @@ export const stations: Record<Station, StationSpec> = {
   },
   seruen: {
     at: [11, -0.4],
-    look: [0.2, 1.4, 0.3],
+    look: [-0.15, 1.6, 0.3],
     az: 0.4,
-    el: 0.2,
-    fit: [3.9, 4.1],
+    el: 0.16,
+    fit: [4.9, 4.4],
     color: same("#a9a5ff", "#23214f"),
   },
   edukey: {
@@ -93,7 +93,7 @@ export const stations: Record<Station, StationSpec> = {
   },
 };
 
-export const DESK = { from: -20, to: 24, depth: 9 };
+export const DESK = { from: -24, to: 24, depth: 9 };
 
 /** The page each object opens. Paths are app-relative. */
 export function stationPath(station: Station) {
