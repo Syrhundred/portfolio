@@ -45,6 +45,7 @@ prerendered at build time.
 - `work.ts` — `CaseStudy[]` with a `slug` (closed union `CaseSlug`) and `stack` (tech names, same
   in every locale). Adding a case study means extending `CaseSlug`, adding the entry, giving it an
   object on the 3D desk (`src/lib/desk/stations.ts` and a builder in `scene.ts`), a `CompanyMark`,
+  a 600×630 desk screenshot for its link preview (`src/assets/og/<slug>.png`, used by `lib/og.tsx`),
   and filling `cases[slug]` in all three dictionaries. TypeScript flags every gap.
 - `projects.ts` — `Project[]` keyed by a closed `ProjectId` union, with `category`, `year`,
   `image`, `href`. Each project also has its own desk object.

@@ -15,7 +15,7 @@ export function generateStaticParams() {
   return locales.flatMap((lang) => work.map(({ slug }) => ({ lang, slug })));
 }
 
-/** Link preview for a case study: company, project, role and dates. */
+/** Link preview for a case study: its desk object, company, project and dates. */
 export default async function Image({
   params,
 }: {
@@ -23,10 +23,12 @@ export default async function Image({
 }) {
   const { lang, slug } = await params;
   const dict = dictionaries[isLocale(lang) ? lang : "en"];
-  const text = dict.cases[work.find((w) => w.slug === slug)?.slug ?? work[0].slug];
+  const object = work.find((w) => w.slug === slug)?.slug ?? work[0].slug;
+  const text = dict.cases[object];
   return ogImage({
+    object,
     eyebrow: `${dict.name} — ${dict.role}`,
     title: text.company,
-    lines: [text.project, `${text.role} · ${text.dates}`],
+    lines: [text.project, text.dates],
   });
 }

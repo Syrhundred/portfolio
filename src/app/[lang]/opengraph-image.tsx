@@ -19,6 +19,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   const { lang } = await params;
   const dict = dictionaries[isLocale(lang) ? lang : "en"];
   return ogImage({
+    object: "about",
     eyebrow: "PORTFOLIO",
     title: dict.name,
     lines: [dict.role],
