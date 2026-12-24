@@ -38,7 +38,7 @@ export function ThemeToggle({
   );
 }
 
-/** The same switch as one icon in the top bar. `names` say what a click does. */
+/** The same switch as one icon, next to the language. `names` say what a click does. */
 export function ThemeButton({ names }: { names: Record<Theme, string> }) {
   const theme = useTheme();
   const next = theme === "dark" ? "light" : "dark";
@@ -49,7 +49,7 @@ export function ThemeButton({ names }: { names: Record<Theme, string> }) {
       onClick={() => setTheme(next)}
       aria-label={names[next]}
       title={names[next]}
-      className="hidden min-w-11 cursor-pointer items-center justify-center transition-colors hover:text-ink sm:flex"
+      className="flex min-w-11 cursor-pointer items-center justify-center transition-colors hover:text-ink"
     >
       <svg aria-hidden viewBox="0 0 18 18" className="size-[18px] fill-none stroke-current stroke-[1.5]">
         {theme === "dark" ? (

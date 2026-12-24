@@ -62,12 +62,13 @@ entry's index in the `work` array. `globals.css` and `favicon.ico` stay at `src/
 
 ### Composition
 
-The layout renders `<Stage>` (the 3D desk: right half on `lg`, sticky on top below that) next to
+The layout renders `<Stage>` (the 3D desk: right half on `lg`, on top of the page below that) next to
 the page. Every page is `<PageShell station="…" active="…">` (nav + content + `<Footer>`). `station`
 names the desk object for that page; `active` marks the nav item, so nothing reads the pathname.
 
 `src/lib/station.ts` is the only link between pages and the desk. `StationMark` (in `PageShell`)
-sets the station on mount, `StationSection` sets it while a section is in view (projects page), and
+sets the station on mount, `StationSection` sets it while a section is in view (projects page; on
+phones, while its card is swiped to the middle), and
 `StationLink` makes the target object hop on hover. `Stage` listens and flies the camera, so the
 canvas survives navigation.
 
@@ -81,12 +82,17 @@ from `dict.room`. The wall is only the background colour, hidden when the camera
 idle; never import `three` statically outside this folder (`stations.ts` stays free of it because
 the layout uses it). Without WebGL the server-rendered `AsciiGlobe` stays.
 
-The top bar (`SiteNav`) is sticky. On phones the stage scrolls away until a strip of `--spacing-strip`
-is left with the bar under it; `scene.ts` draws into the visible part only (`frame()`), so the canvas
-is never resized while scrolling. Small text is 13px at least, tap targets about 44px.
+Below `lg` the layout is a phone one, not a squeezed desktop: the stage (`--spacing-stage`) scrolls
+away with the page, the menu is `TabBar` at the bottom (`--spacing-bar`, safe area included) with
+contacts in `ContactSheet`, back/language/theme lie on the stage (`PageShell`), and projects are
+cards swiped sideways. From `lg` up it is the sticky top bar (`SiteNav`) and the `Footer`. While the
+stage scrolls away `scene.ts` draws into the visible part only (`frame()`), so the canvas is never
+resized, and `progress` runs over that distance instead of the whole page. Small text is 13px at
+least (the tab bar shrinks a little under 370px), tap targets about 44px.
 
 Client components: `Stage`, `StationMark` (all three exports), `SpinHint`, `AsciiGlobe`, `Marker`
 (the highlighter on `*key phrases*`), `LocaleSwitcher`, `ThemeToggle` (each also exports its top-bar version), `CopyEmail`,
+`ContactSheet`, `ProjectTabs`,
 `CommandPalette` (⌘K; its items are built as plain data in `Footer`) and `CaseKeys` (← → between
 case studies). Keep everything else a Server Component.
 

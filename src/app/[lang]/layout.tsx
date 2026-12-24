@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Unbounded } from "next/font/google";
 import { lang } from "next/root-params";
 import { Stage, type StageObject } from "@/components/Stage";
@@ -30,6 +30,9 @@ const unbounded = Unbounded({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
   weight: ["800"],
 });
+
+// Lets the phone tab bar reach the bottom edge, padded by the safe area.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ lang: locale }));

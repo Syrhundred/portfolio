@@ -49,7 +49,7 @@ export function LocaleSwitcher({ label }: { label: string }) {
 }
 
 /**
- * The language in the top bar: shows the current one, and a native select on
+ * The language in the top bar (on phones, on the stage): shows the current one, and a native select on
  * top of it opens the full names (the system picker on phones).
  */
 export function LocaleSelect({ label }: { label: string }) {
@@ -57,7 +57,7 @@ export function LocaleSelect({ label }: { label: string }) {
   const router = useRouter();
 
   return (
-    <span className="relative flex min-w-10 items-center justify-center gap-1 transition-colors hover:text-ink has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 sm:min-w-12">
+    <span className="relative flex min-w-12 items-center justify-center gap-1 transition-colors hover:text-ink has-focus-visible:outline-2 has-focus-visible:-outline-offset-4">
       <span aria-hidden>{localeLabels[active]}</span>
       <svg aria-hidden viewBox="0 0 8 6" className="w-[7px] fill-none stroke-current stroke-[1.5]">
         <path d="m1 1.5 3 3 3-3" />

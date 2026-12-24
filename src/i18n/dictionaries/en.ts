@@ -14,6 +14,7 @@ export const en: Dictionary = {
     stage: "A desk in 3D. The objects on it open the pages of this site; drag to look around",
     spinGlobe: "← SPIN ME →",
     copied: "COPIED",
+    close: "CLOSE",
   },
   room: {
     impala: "1967 Chevrolet Impala. Yes, because of Supernatural",

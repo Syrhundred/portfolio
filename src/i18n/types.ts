@@ -42,6 +42,8 @@ export type Dictionary = {
     spinGlobe: string;
     /** Shown in place of the email for a moment after copying. */
     copied: string;
+    /** Accessible name of the ✕ on the phone contact sheet. */
+    close: string;
   };
   /** Shown when a personal thing on the 3D desk is pointed at or tapped. */
   room: Record<RoomThing, string>;

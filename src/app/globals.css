@@ -76,8 +76,9 @@
 }
 
 @theme {
-  /* What stays of the 3D stage on phones once the page is scrolled. */
-  --spacing-strip: 5.5rem;
+  /* Phones: the 3D stage above the page, and the tab bar at the bottom. */
+  --spacing-stage: max(38svh, min(13.5rem, 44svh));
+  --spacing-bar: calc(3.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 @theme inline {
@@ -116,11 +117,11 @@
 }
 
 @layer base {
-  /* Jumps and keyboard focus stop below what sticks to the top. */
+  /* Jumps and keyboard focus stop clear of the menu. */
   html {
-    scroll-padding-top: calc(var(--spacing-strip) + 3rem);
+    scroll-padding-bottom: var(--spacing-bar);
     @variant lg {
-      scroll-padding-top: 3.5rem;
+      scroll-padding: 3.5rem 0 0;
     }
   }
   body {
@@ -301,6 +302,11 @@
 ::view-transition-group(stage) {
   animation: none;
   z-index: 1;
+}
+/* The buttons on the stage stay above it. */
+::view-transition-group(stage-bar) {
+  animation: none;
+  z-index: 2;
 }
 ::view-transition-old(stage) {
   display: none;

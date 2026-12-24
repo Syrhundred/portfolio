@@ -15,6 +15,7 @@ export const kk: Dictionary = {
     stage: "3D жұмыс үстелі. Үстіндегі заттар сайт беттерін ашады; айналаға қарау үшін сүйреңіз",
     spinGlobe: "← МЕНІ АЙНАЛДЫР →",
     copied: "КӨШІРІЛДІ",
+    close: "ЖАБУ",
   },
   room: {
     impala: "1967 жылғы Chevrolet Impala. Иә, Supernatural үшін",

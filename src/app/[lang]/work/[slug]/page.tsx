@@ -56,7 +56,8 @@ export default async function CasePage({
 
   return (
     <PageShell station={item.slug} active="work" within>
-      <div className="-mt-3 flex items-center justify-between gap-4 pb-5 font-mono text-[13px] tracking-[0.5px]">
+      {/* Phones have the back button on the stage. */}
+      <div className="-mt-3 hidden items-center justify-between gap-4 pb-5 font-mono text-[13px] tracking-[0.5px] lg:flex">
         <Link href={withLocale(locale, "/")} className="flex h-11 items-center hover:underline">
           ← {dict.actions.back}
         </Link>
@@ -73,9 +74,9 @@ export default async function CasePage({
         next={withLocale(locale, `/work/${next.slug}`)}
       />
 
-      <header className="flex flex-col gap-4">
+      <header className="flex flex-col gap-3 lg:gap-4">
         <ViewTransition name={`company-${item.slug}`} share="morph" default="none">
-          <h1 className="w-fit font-display text-[clamp(32px,4vw,64px)] leading-[1.03] tracking-[-0.03em]">
+          <h1 className="w-fit font-display text-[min(8.4vw,52px)] lg:text-[clamp(32px,4vw,64px)] leading-[1.03] tracking-[-0.03em]">
             {text.company}
           </h1>
         </ViewTransition>
@@ -84,8 +85,8 @@ export default async function CasePage({
           {text.companyAbout}
         </p>
         {/* The basics before the story: role, dates, stack. */}
-        <div className="mt-3 flex flex-col gap-6 border-t border-line pt-6">
-          <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+        <div className="mt-2 flex flex-col gap-5 border-t border-line pt-5 lg:mt-3 lg:gap-6 lg:pt-6">
+          <div className="grid grid-cols-2 gap-x-5 lg:gap-x-6">
             <Field label={dict.casePage.role} lines={[text.role]} />
             <Field label={dict.casePage.dates} lines={[text.dates]} />
           </div>
@@ -93,8 +94,8 @@ export default async function CasePage({
         </div>
       </header>
 
-      <article className="flex flex-col gap-12 pt-12">
-        <div className="flex flex-col gap-7">
+      <article className="flex flex-col gap-9 pt-9 lg:gap-12 lg:pt-12">
+        <div className="flex flex-col gap-4 lg:gap-7">
           <h2 className="font-mono text-[13px] tracking-[0.5px] text-muted">
             {dict.casePage.highlights}
           </h2>
@@ -103,7 +104,7 @@ export default async function CasePage({
             {text.highlights.map((line, i) => (
               <li
                 key={line}
-                className="flex gap-5 border-t border-line py-6 text-[18px] leading-[1.6] text-soft"
+                className="flex gap-3.5 border-t border-line py-4 text-[17px] leading-[1.55] text-soft lg:gap-5 lg:py-6 lg:text-[18px] lg:leading-[1.6]"
               >
                 <span aria-hidden className="pt-1 font-mono text-[13px] text-muted">
                   {pad(i + 1)}
@@ -115,7 +116,7 @@ export default async function CasePage({
             ))}
           </ol>
         </div>
-        <nav className="grid grid-cols-2 gap-6 border-t-2 border-ink pt-6">
+        <nav className="grid grid-cols-2 gap-2.5 lg:gap-6 lg:border-t-2 lg:border-ink lg:pt-6">
           {[
             { slug: prev.slug, label: dict.casePage.prevProject, arrow: "←", side: "" },
             { slug: next.slug, label: dict.casePage.nextProject, arrow: "→", side: "items-end text-right" },
@@ -124,13 +125,13 @@ export default async function CasePage({
               key={arrow}
               to={slug}
               href={withLocale(locale, `/work/${slug}`)}
-              className={`group flex flex-col gap-2 ${side}`}
+              className={`group flex flex-col gap-2 max-lg:border max-lg:border-ink max-lg:p-3.5 max-lg:active:bg-thumb ${side}`}
             >
               <span className="font-mono text-[13px] text-muted">{label}</span>
-              <span className="font-display text-[clamp(17px,1.7vw,25px)] leading-tight tracking-[-0.02em] group-hover:underline">
+              <span className="font-display text-[16px] lg:text-[clamp(17px,1.7vw,25px)] leading-tight tracking-[-0.02em] group-hover:underline">
                 {dict.cases[slug].company}
               </span>
-              <span aria-hidden className="text-[24px] leading-none">
+              <span aria-hidden className="mt-auto text-[24px] leading-none">
                 {arrow}
               </span>
             </StationLink>

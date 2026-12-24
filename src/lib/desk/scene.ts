@@ -39,13 +39,14 @@ const MAX_FLING = 26; // rad/s
 const WHEE = 8; // rad/s: a fling this hard gets a cheer
 const TAP_PX = 6;
 const FOV = 26;
+const MIN_VIEW = 90; // px
 
 export type Handlers = {
   onSpin: () => void;
   onWhee: () => void;
   onTheme: (theme: Theme) => void;
-  /** Scrolling has left only a strip of the stage on screen (phones). */
-  onStrip: (strip: boolean) => void;
+  /** The stage is being scrolled away (phones). */
+  onLeaving: (leaving: boolean) => void;
   /** Another object was clicked. */
   onOpen: (station: Station) => void;
   /**
@@ -349,16 +350,16 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
     };
 
     /**
-     * On phones the stage slides up under the top edge until a strip is left.
-     * The canvas keeps its size (resizing it on every scroll frame is slow);
-     * the view is drawn into the part still on screen, so the object shrinks
-     * with it instead of being cut off.
+     * On phones the stage scrolls away with the page. The canvas keeps its
+     * size (resizing it on every scroll frame is slow); the view is drawn into
+     * the part still on screen, so the object shrinks with it instead of being
+     * cut off, until the part is too low to show anything.
      */
     let shown = 0;
     const frame = () => {
       const { clientWidth: w, clientHeight: h } = el;
       const r = el.getBoundingClientRect();
-      const next = Math.round(Math.min(h, r.bottom - Math.max(r.top, 0)));
+      const next = Math.round(Math.min(h, Math.max(MIN_VIEW, r.bottom - Math.max(r.top, 0))));
       if (!w || next < 1 || next === shown) return;
       const before = goals().dist;
       shown = next;
@@ -368,7 +369,7 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
       outline.uniforms.resolution.value.set(w, next);
       // Rescale, so a flight under way goes on undisturbed.
       flight.dist.x *= goals().dist / before;
-      on.onStrip(next < h * 0.7);
+      on.onLeaving(next < h * 0.7);
       wake();
     };
 
@@ -395,11 +396,14 @@ export async function createDesk({ onLost }: { onLost: () => void }) {
     });
     io.observe(el);
 
+    const wide = matchMedia("(min-width: 64rem)"); // Tailwind's lg
     const scrolled = () => {
       frame();
       const room = document.documentElement.scrollHeight - innerHeight;
-      // A page too short to scroll shows its end state.
-      const next = room > 40 ? Math.min(1, Math.max(0, scrollY / (room * 0.92))) : 1;
+      // Beside the page the object plays along to its end; above it (phones),
+      // while it can still be seen. A page too short to scroll shows the end.
+      const range = wide.matches ? room * 0.92 : Math.min(room * 0.92, el.clientHeight * 0.55);
+      const next = room > 40 ? Math.min(1, Math.max(0, scrollY / range)) : 1;
       if (next === progress) return;
       progress = next;
       wake();

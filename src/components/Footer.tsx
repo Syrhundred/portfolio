@@ -16,6 +16,10 @@ const languageWords = {
   kk: "kazakh казахский қазақ",
 } as const;
 
+/**
+ * Contacts and settings under every page. Phones have both elsewhere (the
+ * contact tab, the buttons on the stage), so there only the palette is left.
+ */
 export async function Footer() {
   const { locale, dict } = await getI18n();
   const p = dict.palette;
@@ -77,9 +81,9 @@ export async function Footer() {
     { id: "github", group: p.actions, label: "GITHUB", action: { kind: "open", href: site.github } },
   ];
   return (
-    <footer className="flex max-w-[640px] flex-col gap-5 border-t-2 border-ink pt-6 font-mono text-[14px] text-muted">
-      <h2 className="text-[13px] tracking-[0.5px]">{dict.about.contact}</h2>
-      <div className="flex flex-wrap gap-2 max-sm:*:grow max-sm:*:justify-center max-sm:*:first:w-full">
+    <footer className="flex max-w-[640px] flex-col gap-5 font-mono text-[14px] text-muted lg:border-t-2 lg:border-ink lg:pt-6">
+      <h2 className="hidden text-[13px] tracking-[0.5px] lg:block">{dict.about.contact}</h2>
+      <div className="hidden flex-wrap gap-2 lg:flex">
         <CopyEmail
           email={site.email}
           hint={dict.actions.copyEmail}
@@ -89,15 +93,17 @@ export async function Footer() {
         <OutlineButton href={site.linkedin}>{dict.actions.linkedin}</OutlineButton>
         <OutlineButton href={site.cv}>{dict.actions.cv}</OutlineButton>
       </div>
-      <a href={phoneHref} className="flex h-11 w-fit items-center transition-colors hover:text-ink">
+      <a href={phoneHref} className="hidden h-11 w-fit items-center transition-colors hover:text-ink lg:flex">
         {site.phone}
       </a>
-      <div className="-mt-4 flex flex-wrap items-center justify-between gap-x-6">
-        <LocaleSwitcher label={dict.footer.language} />
-        <ThemeToggle
-          label={dict.footer.theme.label}
-          names={{ light: dict.footer.theme.light, dark: dict.footer.theme.dark }}
-        />
+      <div className="flex flex-wrap items-center justify-between gap-x-6 lg:-mt-4">
+        <div className="hidden lg:contents">
+          <LocaleSwitcher label={dict.footer.language} />
+          <ThemeToggle
+            label={dict.footer.theme.label}
+            names={{ light: dict.footer.theme.light, dark: dict.footer.theme.dark }}
+          />
+        </div>
         <CommandPalette
           items={items}
           text={{
